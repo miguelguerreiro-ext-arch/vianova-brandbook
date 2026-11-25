@@ -8,7 +8,7 @@ Use the full lockup wherever there is room and the ground is light. The symbol i
 |---|---|---|
 | Cover, at x 54 y 56 | `vianova-logo.svg` | 38pt |
 | Page header, left | `vianova-logo.svg` | 16.772pt |
-| On `accent-default` or a photo | `vianova-logo-dark.svg` (colour symbol, white wordmark) or `vianova-logo-white.svg` | as above |
+| On `primary-default` or a photo | `vianova-logo-dark.svg` (colour symbol, white wordmark) or `vianova-logo-white.svg` | as above |
 | One-ink print | `vianova-logo-black.svg` | as above |
 
 The logo's own gradient is a different object from the five-stop brand gradient on the bar. Both are correct; do not swap one for the other.

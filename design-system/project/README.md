@@ -32,18 +32,19 @@ Four hues, each with one tint, and six neutrals: thirteen colours. That is the b
 
 | Hue | Tokens | Means | Use it for |
 |---|---|---|---|
-| Navy `#112e57` | `accent-default`, `accent-tint` | Structure and authority | The section badge, subsection and contents numbers, bullets, the Included pill |
+| Navy `#112e57` | `primary-default`, `primary-tint` | Structure and authority | The section badge, subsection and contents numbers, bullets, the Included pill |
 | Teal `#1b787a` | `secondary-default`, `secondary-tint` | The affirmative signal: what already exists | The feature-card dot, the Existing pill |
 | Amber `#b45309` | `caveat-default`, `caveat-tint` | Conditional: client-specific, configured, qualified | The Configured pill, a step that carries a caveat |
-| Magenta `#fc0061` | `tertiary-default`, `tertiary-tint` | Emphasis at size | Display only, 18pt and up or a fill. VN-Minimal does not use it |
+| Red-pink `#fc0061` | `tertiary-default`, `tertiary-tint` | Emphasis at size | Display only, 18pt and up or a fill. VN-Minimal does not use it |
 
 Neutrals: `text-heading` and `text-body` (ink `#111827`, shared), `text-secondary` (slate `#4b5563`, supporting copy and table bodies), `text-muted` (`#6b7280`, captions, folios, eyebrows), `border-default` (`#e5e7eb`), `surface-raised` (`#f9fafb`, cards, table heads, callouts) and `surface-page` (`#ffffff`, the only pure white).
 
-- Navy is the accent. Teal is the secondary and is a different teal from the product's `#0f766e`; do not substitute one for the other.
+- Navy is the primary of a paper; the product primary is `#0f766e`. Teal is the secondary and is a different teal from the product's `#0f766e`; do not substitute one for the other.
 - **One hue, one meaning.** A fifth meaning gets a legend, not a fifth hue.
-- **A tint never appears without type on it.** A pale ground alone is decoration. Each tint carries its own hue as type; `tertiary-tint` carries ink, because magenta is not legible on it.
-- **Magenta is never body, caption or pill.** It is 3.9:1 on paper.
-- **A gradient is used whole.** `gradient-1` to `gradient-5` exist to draw the brand bar at 0, 25, 50, 75 and 100%. No stop is ever a flat colour. The Brandbook also defines `gradient/cool` (`#004bd9` to `#00dc96`) and `gradient/hot` (`#fc0061` to `#1804e4`); VN-Minimal uses neither.
+- **A tint never appears without type on it.** A pale ground alone is decoration. Each tint carries its own hue as type; `tertiary-tint` carries ink, because red-pink is not legible on it.
+- **Red-pink is never body, caption or pill.** It is 3.9:1 on paper.
+- **A gradient is used whole.** No stop is ever a flat colour. Three, as on the Vianova DS foundations page: `gradient-brand-1` to `gradient-brand-5` draw the brand bar at 0, 25, 50, 75 and 100%; `gradient-cool-*` (`#004bd9` to `#00dc96`) is a band, a divider or a chart fill; `gradient-hot-*` (`#fc0061` to `#1804e4`) is a cover field or section opener, once per document. The kit has `.vn-gradient-cool` and `.vn-gradient-hot`; VN-Minimal itself uses neither.
+- The five brand colours are the primitives `brand-red-pink`, `brand-magenta`, `brand-violet`, `brand-blue` and `brand-teal`, the same names and values as the Vianova DS `--brand-*`. They exist for the gradients and for marketing; none is a page role.
 - Bind the semantic tokens. The primitives (`navy-900`, `gray-600` and the rest) are listed so the aliases resolve, not for direct use.
 
 ## Type
@@ -99,7 +100,7 @@ These were prototyped in the first long document set in VN-Minimal and were adde
 | Two-column prose as the default | `.vn-cols` for every paragraph, with the run-in head and the column-width figure |
 | Body / Dense | Body stepping from 9/14 down to 8.5/12.75 when a page limit forces it; a sixteenth style |
 | Worked example | A callout holding a labelled paragraph |
-| Compact table | Cell padding 5 / 8 / 5.5pt on 7.5/11.5, and a comparison column head on `accent-tint` |
+| Compact table | Cell padding 5 / 8 / 5.5pt on 7.5/11.5, and a comparison column head on `primary-tint` |
 | Process stepper | Numbered 16pt badges on a hairline |
 | Org chart | Cards with the 3pt `card-bar`, hue by party |
 | Schedule grid | Month columns for meeting rounds and for Gantt bars |
@@ -135,9 +136,9 @@ Wrap each sheet in `.vn-page`. Blocks marked `span` take the full measure and ev
 
 ## Where this comes from
 
-Figma is where the Brandbook is designed (file `rBgYzyWoDFPc76K0mpuDaP`). The `Vianova Brandbook` repository holds the captured copy of its 78 variables, and the tokens here are generated from that capture, dated 2026-10-13. Token names are the Figma variable names with `/` written as `-`; status and gradient variables carry their collection as a prefix, and the nine type sizes carry `size-`. Text styles and component values were read from the Figma file on 2026-11-10.
+Figma is where the Brandbook is designed (file `rBgYzyWoDFPc76K0mpuDaP`). The `Vianova Brandbook` repository holds the captured copy of its 84 variables, and the tokens here are generated from that capture, dated 2026-11-24. Token names are the Figma variable names with `/` written as `-`; status and gradient variables carry their collection as a prefix, and the eleven type sizes carry `size-`. Brand colours, paper hues and gradients follow the Vianova DS foundations page, which wins if the two disagree. Text styles and component values were read from the Figma file on 2026-11-10.
 
-**Out of step since 2026-11-10.** Figma has since gained two type-size variables (`text-body-dense` 8.5, `text-table` 8), four text styles (Body / Dense, Body / Dense strong, Table / Cell compact, Table / Cell compact strong), seven components and two variants. This copy has not been regenerated; where the two disagree, Figma is right.
+**Out of step since 2026-11-10.** Figma has since gained four text styles (Body / Dense, Body / Dense strong, Table / Cell compact, Table / Cell compact strong), seven components and two variants. This copy has not been regenerated; where the two disagree, Figma is right.
 
 Change the design in Figma, re-capture, regenerate. Do not edit values here by hand, and do not push a proposal to Figma before it has been reviewed.
 

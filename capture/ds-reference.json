@@ -36,7 +36,7 @@
   },
   "sharedRoles": {
     "Artefact / Colour|surface/page": "background",
-    "Artefact / Colour|text/on-accent": "background"
+    "Artefact / Colour|text/on-primary": "background"
   },
   "$sharedRolesNote": "Declared HERE, in the repo — not parsed out of Figma variable descriptions. The contract belongs to the code, so a description edit in Figma cannot silently weaken it.",
   "$divergence": {
@@ -46,7 +46,7 @@
       {
         "was": "Artefact / Paper/rule -> DS primary",
         "dsValue": "#0f766e",
-        "nowRole": "Artefact / Colour|accent/default",
+        "nowRole": "Artefact / Colour|primary/default",
         "nowValue": "#112e57",
         "reason": "artefact primary is now navy/900, the declared primary of vianova.io"
       },
@@ -79,6 +79,98 @@
         "reason": "neutral ramp moved zinc -> gray"
       }
     ],
-    "openQuestion": "Is the artefact system intended to track vianova.io or the product DS? Until that is ruled on, this guard covers only white and the two systems can drift freely. Raised 2026-10-13."
+    "openQuestion": "Is the artefact system intended to track vianova.io or the product DS? Until that is ruled on, this guard covers only white and the two systems can drift freely. Raised 2026-10-13.",
+    "openQuestionUpdate": "2026-11-24: ruled for colour that is not neutral. Vianova DS foundations is canonical for the five brand colours, the four paper hues and the three gradients; see `brand` below, pinned by test/shared-values.test.ts. The neutral ramp (gray vs the DS zinc) is not covered by the DS page and stays open."
+  },
+  "brand": {
+    "$comment": "Restated from the Vianova DS foundations page, which is canonical for these values (ruled 2026-11-24). If the DS page changes, update this block and the Figma library in the same PR. Keys under `capture` are \"Collection|variable\" in capture/variables.json.",
+    "source": {
+      "page": "https://vianova-io.github.io/vianova-ds/foundations/#brand-colours",
+      "read": "2026-11-24"
+    },
+    "colours": {
+      "red-pink": {
+        "value": "#fc0061",
+        "cssVar": "--brand-red-pink",
+        "capture": "Artefact / Primitive|brand/red-pink"
+      },
+      "magenta": {
+        "value": "#ba00c7",
+        "cssVar": "--brand-magenta",
+        "capture": "Artefact / Primitive|brand/magenta"
+      },
+      "violet": {
+        "value": "#6000f3",
+        "cssVar": "--brand-violet",
+        "capture": "Artefact / Primitive|brand/violet"
+      },
+      "blue": {
+        "value": "#004bd9",
+        "cssVar": "--brand-blue",
+        "capture": "Artefact / Primitive|brand/blue"
+      },
+      "teal": {
+        "value": "#00dc96",
+        "cssVar": "--brand-teal",
+        "capture": "Artefact / Primitive|brand/teal"
+      }
+    },
+    "paperHues": {
+      "primary": {
+        "name": "Navy",
+        "value": "#112e57",
+        "tint": "#eef7ff",
+        "capture": "Artefact / Colour|primary/default",
+        "tintCapture": "Artefact / Colour|primary/tint"
+      },
+      "secondary": {
+        "name": "Teal",
+        "value": "#1b787a",
+        "tint": "#e7fafa",
+        "capture": "Artefact / Colour|secondary/default",
+        "tintCapture": "Artefact / Colour|secondary/tint"
+      },
+      "tertiary": {
+        "name": "Red-pink",
+        "value": "#fc0061",
+        "tint": "#fff1f2",
+        "capture": "Artefact / Colour|tertiary/default",
+        "tintCapture": "Artefact / Colour|tertiary/tint"
+      },
+      "caveat": {
+        "name": "Amber",
+        "value": "#b45309",
+        "tint": "#fff2ea",
+        "capture": "Artefact / Colour|caveat/default",
+        "tintCapture": "Artefact / Colour|caveat/tint"
+      }
+    },
+    "gradients": {
+      "$comment": "Stops are evenly spaced, as the DS page draws them (no explicit positions).",
+      "brand": {
+        "stops": [
+          "#fc0061",
+          "#ba00c7",
+          "#6000f3",
+          "#004bd9",
+          "#00dc96"
+        ],
+        "capturePrefix": "Artefact / Gradient|brand/"
+      },
+      "cool": {
+        "stops": [
+          "#004bd9",
+          "#00dc96"
+        ],
+        "capturePrefix": "Artefact / Gradient|cool/"
+      },
+      "hot": {
+        "stops": [
+          "#fc0061",
+          "#1804e4"
+        ],
+        "capturePrefix": "Artefact / Gradient|hot/"
+      }
+    }
   }
 }

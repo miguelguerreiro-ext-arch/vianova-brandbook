@@ -79,6 +79,26 @@ if (div) {
   }
 }
 
+L.push(
+  "",
+  "## Brand colours, paper hues and gradients — Vianova DS is canonical",
+  "",
+  `Restated from the [DS foundations page](${ds.brand.source.page}). ` +
+    "When the two disagree, the DS page wins and Figma is changed to match. `test/shared-values.test.ts` pins every row.",
+  "",
+  "| DS | Value | Brandbook variable |",
+  "|---|---|---|",
+);
+for (const c of Object.values(ds.brand.colours)) L.push(`| \`${c.cssVar}\` | \`${c.value}\` | \`${c.capture.split("|")[1]}\` |`);
+for (const h of Object.values(ds.brand.paperHues)) {
+  L.push(`| ${h.name} | \`${h.value}\` | \`${h.capture.split("|")[1]}\` |`);
+  L.push(`| ${h.name} tint | \`${h.tint}\` | \`${h.tintCapture.split("|")[1]}\` |`);
+}
+for (const [name, g] of Object.entries(ds.brand.gradients)) {
+  if (name.startsWith("$")) continue;
+  L.push(`| gradient/${name} | ${g.stops.map((x) => `\`${x}\``).join(" → ")} | \`${g.capturePrefix.split("|")[1]}*\` |`);
+}
+
 for (const key of ["Artefact / Geometry", "Artefact / Type", "Artefact / Font"]) {
   L.push("", `## ${key.replace("Artefact / ", "")}`, "", "| Token | Value | Scopes |", "|---|---|---|");
   for (const [name, e] of Object.entries(capture.collections[key]!.entries)) {

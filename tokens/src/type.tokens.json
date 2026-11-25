@@ -67,6 +67,19 @@
           }
         }
       },
+      "text-body-dense": {
+        "$value": "8.5pt",
+        "$type": "dimension",
+        "$extensions": {
+          "vianova": {
+            "figma": "Artefact / Type",
+            "scopes": [
+              "FONT_SIZE"
+            ],
+            "ladder": "text"
+          }
+        }
+      },
       "text-caption": {
         "$value": "7.5pt",
         "$type": "dimension",
@@ -108,6 +121,19 @@
       },
       "text-subhead": {
         "$value": "13pt",
+        "$type": "dimension",
+        "$extensions": {
+          "vianova": {
+            "figma": "Artefact / Type",
+            "scopes": [
+              "FONT_SIZE"
+            ],
+            "ladder": "text"
+          }
+        }
+      },
+      "text-table": {
+        "$value": "8pt",
         "$type": "dimension",
         "$extensions": {
           "vianova": {

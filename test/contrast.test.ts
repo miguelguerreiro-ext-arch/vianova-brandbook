@@ -1,6 +1,7 @@
 /** Pins the real pairs at their real names. Re-pointed 2026-10-13 when the semantic tier
  *  was restructured: Paper+Data merged into "Artefact / Colour" and the pill roles moved
- *  to "Artefact / Status". The intent is unchanged — every role a reader actually reads
+ *  to "Artefact / Status". Re-pointed again 2026-11-24 when accent/* became primary/* to
+ *  match the Vianova DS foundations page. The intent is unchanged — every role a reader actually reads
  *  must clear AA body on the ground it actually sits on. */
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -21,18 +22,18 @@ const S = "Artefact / Status";
 const AA_BODY = 4.5;
 
 const pairs: [string, string, string][] = [
-  [`${C}|accent/default`, `${C}|surface/page`, "numbering, rules, headline accents"],
+  [`${C}|primary/default`, `${C}|surface/page`, "numbering, rules, headline accents"],
   [`${C}|text/heading`, `${C}|surface/page`, "headings"],
   [`${C}|text/body`, `${C}|surface/page`, "running body"],
   [`${C}|text/secondary`, `${C}|surface/page`, "supporting copy and table bodies"],
   [`${C}|text/muted`, `${C}|surface/page`, "captions, folios, eyebrows"],
   [`${C}|secondary/default`, `${C}|surface/page`, "highlights and callouts"],
   [`${C}|caveat/default`, `${C}|surface/page`, "client-specific qualifications"],
-  [`${C}|accent/default`, `${C}|accent/tint`, "navy type on its own tint"],
+  [`${C}|primary/default`, `${C}|primary/tint`, "navy type on its own tint"],
   [`${C}|secondary/default`, `${C}|secondary/tint`, "teal type on its own tint"],
   [`${C}|caveat/default`, `${C}|caveat/tint`, "amber type on its own tint"],
-  [`${C}|text/heading`, `${C}|tertiary/tint`, "ink on the magenta tint, which magenta itself cannot do"],
-  [`${C}|text/on-accent`, `${C}|accent/default`, "reversed type on the accent ground"],
+  [`${C}|text/heading`, `${C}|tertiary/tint`, "ink on the red-pink tint, which red-pink itself cannot do"],
+  [`${C}|text/on-primary`, `${C}|primary/default`, "reversed type on the primary ground"],
   [`${C}|text/secondary`, `${C}|surface/raised`, "card and table-header body"],
   [`${C}|text/muted`, `${C}|surface/raised`, "card captions"],
   [`${S}|existing/text`, `${S}|existing/surface`, "pill — exists today"],
@@ -62,7 +63,7 @@ test("tertiary is marked display-only, because it cannot pass AA body", () => {
 test("surface roles are declared as surfaces, so nothing scores them as text", () => {
   const surfaces = [
     `${C}|surface/page`, `${C}|surface/raised`, `${C}|border/default`,
-    `${C}|accent/tint`, `${C}|secondary/tint`, `${C}|tertiary/tint`, `${C}|caveat/tint`,
+    `${C}|primary/tint`, `${C}|secondary/tint`, `${C}|tertiary/tint`, `${C}|caveat/tint`,
     `${S}|existing/surface`, `${S}|included/surface`, `${S}|configured/surface`, `${S}|proposed/surface`,
   ];
   for (const k of surfaces) {
@@ -74,6 +75,6 @@ test("greyscale separation of the two extreme semantic roles is recorded, not as
   // Accepted and documented: navy and amber are far apart in hue (the safest
   // colour-vision-deficiency pair) but closer in luminance, so a greyscale office print
   // flattens them. docs/design-brief.md open item 2. Pinned so a change cannot quietly worsen it.
-  const r = contrast(v(`${C}|accent/default`), v(`${C}|caveat/default`));
-  assert.ok(r >= 2.5, `accent/caveat luminance separation fell to ${round2(r)}:1`);
+  const r = contrast(v(`${C}|primary/default`), v(`${C}|caveat/default`));
+  assert.ok(r >= 2.5, `primary/caveat luminance separation fell to ${round2(r)}:1`);
 });

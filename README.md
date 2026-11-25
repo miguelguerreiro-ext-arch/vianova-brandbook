@@ -22,7 +22,15 @@ Documents built with the kit (tenders, papers) are not kept here.
 Figma is where the Brandbook is designed. Everything in this repository is a copy
 made from it, so when the two disagree, Figma is right.
 
+One exception sits above Figma. For the **five brand colours, the four paper hues and
+the three gradients**, the [Vianova DS foundations page](https://vianova-io.github.io/vianova-ds/foundations/#brand-colours)
+is canonical (ruled 2026-11-24). When the DS page and the Brandbook disagree, change the
+Figma library to match the DS page, then re-capture. `capture/ds-reference.json` restates
+those values and `test/shared-values.test.ts` fails on any drift: name, value or stop.
+
 ```
+Vianova DS foundations — brand colours, paper hues, gradients
+  ↓  restated by hand in Figma and in capture/ds-reference.json
 Figma "Vianova Brandbook"  (rBgYzyWoDFPc76K0mpuDaP)
   ↓  read-only MCP capture — committed, never hand-edited
 capture/variables.json
@@ -38,10 +46,13 @@ kit/vn-minimal/vn-minimal.css
 design-system/project/
 ```
 
-**Status, 2026-11-11.** The capture is from 2026-10-13 and holds 78 variables. Figma
-has since gained two type-size variables, four text styles, seven components and two
-variants for dense documents. The kit has them; the capture, the tokens and the
-design-system cards do not yet.
+**Status, 2026-11-24.** The capture is from 2026-11-24 and holds 84 variables,
+including the two dense type sizes. The brand colours now carry their DS names
+(`brand/red-pink` … `brand/teal`, `red-pink/tint`), the navy roles are
+`primary/default` and `primary/tint`, and the `Artefact / Gradient` collection holds
+`brand/*`, `cool/*` and `hot/*` with evenly spaced stops. Four text styles, seven
+components and two variants for dense documents are in Figma and the kit, but not
+yet in the design-system cards.
 
 ## Using the kit
 
@@ -67,7 +78,7 @@ pnpm capture:check  # has the Figma file moved since the capture?
 
 | Test | Catches |
 |---|---|
-| `shared-values` | A role shared with the product DS drifting away from it, and any reappearance of the retired `#14b7a5` |
+| `shared-values` | A role shared with the product DS drifting away from it; a brand colour, paper hue or gradient drifting from the DS foundations page; and any reappearance of the retired `#14b7a5` |
 | `contrast` | A colour change that drops a real pair below WCAG AA body |
 | `determinism` | A hand-edited generated file, and any network call smuggled into the offline transform |
 

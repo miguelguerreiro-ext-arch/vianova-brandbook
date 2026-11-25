@@ -28,6 +28,13 @@ export type DsReference = {
   source: Record<string, string>;
   roles: Record<string, { value: string; cssVar: string; primitive: string }>;
   sharedRoles: Record<string, string>;
+  /** Brand colours, paper hues and gradients restated from the Vianova DS foundations page. */
+  brand: {
+    source: { page: string; read: string };
+    colours: Record<string, { value: string; cssVar: string; capture: string }>;
+    paperHues: Record<string, { name: string; value: string; tint: string; capture: string; tintCapture: string }>;
+    gradients: Record<string, { stops: string[]; capturePrefix: string }>;
+  };
 };
 
 const raw = (p: string) => readFileSync(join(ROOT, p), "utf8");

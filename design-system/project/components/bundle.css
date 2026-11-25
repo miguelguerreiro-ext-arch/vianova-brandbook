@@ -4,8 +4,8 @@
    .vn-scope and .vn-stage exist only here: they carry the kit's variables and type without the A4 page box. */
 
 .vn-page, .vn-scope {
-  --navy: var(--accent-default, #112e57);
-  --navy-tint: var(--accent-tint, #eef7ff);
+  --navy: var(--primary-default, #112e57);
+  --navy-tint: var(--primary-tint, #eef7ff);
   --teal: var(--secondary-default, #1b787a);
   --teal-tint: var(--secondary-tint, #e7fafa);
   --amber: var(--caveat-default, #b45309);
@@ -16,6 +16,12 @@
   --line: var(--border-default, #e5e7eb);
   --wash: var(--surface-raised, #f9fafb);
   --paper: var(--surface-page, #ffffff);
+  --brand-red-pink: #fc0061;
+  --brand-magenta: #ba00c7;
+  --brand-violet: #6000f3;
+  --brand-blue: #004bd9;
+  --brand-teal: #00dc96;
+  --gradient-hot-end: #1804e4;
   --margin: var(--margin-doc, 54pt);
   --measure: var(--content-doc, 487.276pt);
   --col-gap: var(--column-gap, 20pt);
@@ -58,8 +64,13 @@
 /* ---------- Page chrome ---------- */
 .vn-bar {            /* Brand bar 54:3 */
   position: absolute; left: 0; top: 0; width: 100%; height: 3pt;
-  background: linear-gradient(90deg, #fc0061 0%, #ba00c7 25%, #6000f3 50%, #004bd9 75%, #00dc96 100%);
+  background: linear-gradient(90deg, var(--brand-red-pink) 0%, var(--brand-magenta) 25%, var(--brand-violet) 50%, var(--brand-blue) 75%, var(--brand-teal) 100%);
 }
+/* gradient/cool and gradient/hot, as the Vianova DS draws them. Each is used whole; VN-Minimal itself uses neither.
+   cool: a band, a divider, a chart fill. hot: a cover field or section opener, once per document. */
+.vn-gradient-brand { background: linear-gradient(90deg, var(--brand-red-pink), var(--brand-magenta), var(--brand-violet), var(--brand-blue), var(--brand-teal)); }
+.vn-gradient-cool { background: linear-gradient(90deg, var(--brand-blue), var(--brand-teal)); }
+.vn-gradient-hot { background: linear-gradient(90deg, var(--brand-red-pink), var(--gradient-hot-end)); }
 .vn-header {         /* VN-Minimal / Page header 54:29 */
   position: absolute; left: var(--margin); top: 30pt; width: var(--measure); height: 20pt;
   display: flex; align-items: center; justify-content: space-between;
