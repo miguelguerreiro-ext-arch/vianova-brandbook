@@ -5,19 +5,28 @@ document via a Claude design canvas. Built here, then uploaded to Google Drive,
 which converts it to Google Slides.
 
 - `guide.py` — the whole deck. Run it; it writes the `.pptx` beside itself.
-- `flow.py` — one slide holding all ten steps, from opening Claude to the
-  document. The short answer when nobody will sit through sixteen slides.
+- `flow.py` — one slide: six steps for someone who already has the design
+  system, with the literal prompt to paste. The short answer when nobody will
+  sit through sixteen slides.
 - `img/` — captures read from the Figma file on 2026-12-01 with the Figma MCP's
   `get_screenshot`. Node ids are in the table below, so they can be refreshed.
 
 The `.pptx` files are build output and are gitignored. Rebuild them from source.
 
-### The setup steps are read off the live UI, not recalled
+### Two things `flow.py` gets right that are easy to get wrong
 
-`flow.py`'s first card names the real menu path — **+ → Design system →
-Vianova Brandbook**, and **Manage design systems** for the default. Verified in
-Chrome on 2026-12-01. Nothing is installed: a shared design system simply
-appears under *Yours* in that submenu. If the menu changes, change the slide.
+**The menu path is read off the live UI, not recalled.** Step 2 names the real
+path — **+ → Design system → Vianova Brandbook**, and **Manage design systems**
+for the default. Verified in Chrome on 2026-12-01. Nothing is installed: a
+shared design system simply appears under *Yours* in that submenu. If the menu
+changes, change the slide.
+
+**Templates are named VN-Minimal, VN-Pager, VN-Premium** — the names in
+`design-system/project/README.md`, which is what Claude reads. The Figma pages
+are named `★ Doc-Minimal` and so on. A reader who says "Doc-Pager" to a canvas
+is using a name the design system does not carry. The Figma page names belong
+on the Figma slides of `guide.py`; the VN- names belong anywhere the reader is
+talking to Claude.
 
 ```bash
 python3 docs/how-to-deck/guide.py
