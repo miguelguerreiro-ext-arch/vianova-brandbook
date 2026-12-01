@@ -6,8 +6,8 @@ which converts it to Google Slides.
 
 - `guide.py` — the whole deck. Run it; it writes the `.pptx` beside itself.
 - `flow.py` — one slide: six steps for someone who already has the design
-  system, with the literal prompt to paste. The short answer when nobody will
-  sit through sixteen slides.
+  system, each with its own visual. The short answer when nobody will sit
+  through sixteen slides.
 - `img/` — captures read from the Figma file on 2026-12-01 with the Figma MCP's
   `get_screenshot`. Node ids are in the table below, so they can be refreshed.
 
@@ -17,9 +17,17 @@ The `.pptx` files are build output and are gitignored. Rebuild them from source.
 
 **The menu path is read off the live UI, not recalled.** Step 2 names the real
 path — **+ → Design system → Vianova Brandbook**, and **Manage design systems**
-for the default. Verified in Chrome on 2026-12-01. Nothing is installed: a
-shared design system simply appears under *Yours* in that submenu. If the menu
-changes, change the slide.
+for the default. Verified in Chrome on 2026-12-01, twice, and the capture is
+`img/menu-design-system.png`. Nothing is installed: a shared design system
+simply appears under *Yours* in that submenu. If the menu changes, change the
+slide.
+
+Step 2's visual is **drawn, not the capture**. The account it was read from has
+its UI in Portuguese ("Sistema de design", "Seus", "Gerenciar sistemas de
+design"), and the deck is read in English. The drawing matches the capture item
+for item: the same three entries under `+`, the same *Yours* group, checkboxes,
+and *Manage design systems*. Re-take the capture before changing the drawing —
+the capture is the evidence, the drawing is only the translation.
 
 **Templates are named VN-Minimal, VN-Pager, VN-Premium** — the names in
 `design-system/project/README.md`, which is what Claude reads. The Figma pages
@@ -80,6 +88,7 @@ above all — means a glyph fell outside the fonts.
 | `page-pager.png` | `218:463` | Doc-Pager page 1 |
 | `page-premium.png` | `535:1375` | Doc-Premium page 1, the photo hero |
 | `canvas-designsystem.png` | — | The published design system open in a browser, captured through Claude in Chrome. Not a Figma node; re-take it from `claude.ai/artifact/3AmZG5LnksFDL72uy5GA6F` |
+| `menu-design-system.png` | — | `+ → Sistema de design` open on claude.ai, 2026-12-01. Evidence for `flow.py` step 2. Not a Figma node, and not used in a deck directly — it is in Portuguese, so the slide redraws it in English |
 
 File key `rBgYzyWoDFPc76K0mpuDaP`. `get_screenshot` never upscales past a node's
 natural size, so `maxDimension` above it does nothing.
