@@ -407,33 +407,13 @@ y = lead(s, "A design canvas is where the document gets built. It reads the Bran
             "design system, so it already knows the colours, the type ladder, the two "
             "page grids and all 48 components.", y + 14, width=540)
 dy = y + 22
-dw, dh = 330.0, 168.0
-ds.rect(s, M, dy, dw, dh, fill=PAGE, radius=6, line=BORDER, line_w=0.6)
-ds.rect(s, M, dy, dw, 17, fill="EEF2F5", radius=6, line=BORDER, line_w=0.6)
-for i in range(3):
-    ds.ellipse(s, M + 10 + i * 8, dy + 6.5, 4.5, "D1D5DB")
-tb = ds.textbox(s, M + 40, dy + 4.5, dw - 50, 10)
-ds.write(tb.text_frame, [{"runs": [dict(t="Design canvas", size=6.5, color=CAP, font=IN)],
-                          "line_spacing": 1.0}])
-ds.rect(s, M + 1, dy + 17, 92, dh - 18, fill="FAFBFC")
-tb = ds.textbox(s, M + 10, dy + 27, 76, 90)
-ds.write(tb.text_frame, [
-    {"runs": [dict(t="DESIGN SYSTEM", size=5.5, bold=True, color=CAP, font=IN, spc=70)],
-     "line_spacing": 1.0},
-    {"runs": [dict(t="Vianova\nBrandbook", size=8, color=INK, font=PS)],
-     "line_spacing": 1.2, "space_before": 4},
-    {"runs": [dict(t="48 components\n3 templates\n84 variables", size=6.5, color=MUTED,
-                   font=IN)], "line_spacing": 1.45, "space_before": 6},
-])
-ds.rect(s, M + 104, dy + 30, 206, 96, fill="F7F9FB", radius=4, line=BORDER, line_w=0.5)
-tb = ds.textbox(s, M + 114, dy + 42, 186, 76)
-ds.write(tb.text_frame, [{"runs": [dict(t="your document\nappears here", size=8,
-                                        color=CAP, font=IN)],
-                          "line_spacing": 1.4, "align": PP_ALIGN.CENTER}])
-tb = ds.textbox(s, M, dy + dh + 8, dw, 14)
-ds.write(tb.text_frame, [{"runs": [dict(t="A diagram, not a screenshot.", size=6.5,
-                                        color=CAP, font=IN, italic=True)],
-                          "line_spacing": 1.0}])
+dw = 330.0
+dh = pic(s, "canvas-designsystem.png", M, dy, w=dw) - dy
+ds.rect(s, M, dy, dw, dh, fill=None, line=BORDER, line_w=0.6)
+tb = ds.textbox(s, M, dy + dh + 7, dw, 14)
+ds.write(tb.text_frame, [{"runs": [dict(
+    t="The published design system, open. Its overview names the three templates.",
+    size=6.5, color=CAP, font=IN, italic=True)], "line_spacing": 1.0}])
 rx = M + dw + 36
 rw = CW - dw - 36
 bullets(s, [

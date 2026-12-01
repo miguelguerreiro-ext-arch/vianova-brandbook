@@ -58,6 +58,7 @@ above all — means a glyph fell outside the fonts.
 | `page-minimal.png` | `231:213` | Doc-Minimal cover, one page |
 | `page-pager.png` | `218:463` | Doc-Pager page 1 |
 | `page-premium.png` | `535:1375` | Doc-Premium page 1, the photo hero |
+| `canvas-designsystem.png` | — | The published design system open in a browser, captured through Claude in Chrome. Not a Figma node; re-take it from `claude.ai/artifact/3AmZG5LnksFDL72uy5GA6F` |
 
 File key `rBgYzyWoDFPc76K0mpuDaP`. `get_screenshot` never upscales past a node's
 natural size, so `maxDimension` above it does nothing.
