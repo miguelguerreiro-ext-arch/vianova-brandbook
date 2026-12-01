@@ -93,8 +93,8 @@
  },
  "lastChange": {
   "by": "Miguel Guerreiro",
-  "at": "2026-11-10T14:34:00Z",
+  "at": "2026-12-01T11:50:33Z",
   "via": "Claude Code",
-  "note": "First version: 78 tokens from the Brandbook capture, 14 master components and 6 proposals from the VN-Minimal kit."
+  "note": "Added the VN-Pager and VN-Premium templates: 26 component cards in two new groups, the two kit stylesheets appended to bundle.css, a README that now chooses between three templates, and Poppins Medium and MediumItalic in fonts/ for Body / Quote. Logos in the new previews use the asset blob ids the other cards use."
  }
 }

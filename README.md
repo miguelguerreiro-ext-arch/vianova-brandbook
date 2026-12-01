@@ -11,6 +11,10 @@ no build-time fetch, no shared CI.
 | `capture/` | A snapshot of the Figma file's variables (colours, geometry, type sizes, fonts, status, gradient). |
 | `tokens/src/`, `digest.md` | The snapshot converted to design tokens, and a readable table of every value with its contrast ratio. |
 | `kit/vn-minimal/` | The VN-Minimal template as code: `vn-minimal.css` (tokens and components) and `paginate.js`, which lays a long text out on A4 pages by measuring it in Chrome. |
+| `kit/vn-pager/` | VN-Pager: the one-to-three page product pager. 36pt margin, 513.276pt measure — not VN-Minimal's geometry. |
+| `kit/vn-premium/` | VN-Premium: the photo-led case study and briefing. A VN-Pager variant that adds full-bleed elements; load `vn-pager.css` first. |
+| `kit/vip-html-report/` | VIP-HTML-Report: the interactive report the Vianova app exports as `.html`, themed by the org's brand. Inter, px. |
+| `kit/vip-pdf-report/` | VIP-PDF-Report: the A4 report the app exports as `.pdf` through WeasyPrint. Same theme contract and card markup as the HTML one. |
 | `design-system/` | Source of the "Vianova Brandbook" design system used on Claude Design canvases: `build.py` plus `project/` (tokens, component cards, logos). |
 | `scripts/`, `test/` | The token transform, and the checks on it. |
 | `docs/design-brief.md` | The original brief. It predates the current template in places. |

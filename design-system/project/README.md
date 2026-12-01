@@ -1,4 +1,18 @@
-The Vianova Brandbook is the system for A4 documents: white papers, tenders, concepts and case studies. It holds one template so far, **VN-Minimal**, for long documents. It is not the product system. Product UI, the website and decks use Vianova DS (Inter, teal `#0f766e`, zinc); nothing here applies to them, and nothing from there applies here.
+The Vianova Brandbook is the system for A4 documents: white papers, tenders, concepts and case studies. It is not the product system. Product UI, the website and decks use Vianova DS (Inter, teal `#0f766e`, zinc); nothing here applies to them, and nothing from there applies here.
+
+## The three templates
+
+Pick by what the document has to do, not by how long it is.
+
+| Template | For | Reach for it when |
+|---|---|---|
+| **VN-Minimal** | Long documents: white papers, tenders, concepts, technical notes | The reader will read it end to end, there are many sections, and prose carries the argument |
+| **VN-Pager** | One to three pages: product pagers, capability summaries, comparisons | The reader will scan it in two minutes and needs a number, a comparison and one action |
+| **VN-Premium** | Photo-led case studies and briefings | A customer did something real, you have their words and their screens, and the document has to look like it matters |
+
+VN-Minimal is its own page geometry. **VN-Pager and VN-Premium share one**, and Premium is a Pager variant rather than a third system: same margin, same measure, plus full-bleed photography, a dark panel and the quote band. A document is built from one template throughout. Mixing two is the most common way these go wrong.
+
+Components are named for the template they belong to, and the groups here follow: `Pager` and `Premium` hold the components that exist only in those two. Anything in Brand, Page chrome, Structure, Content, Data or Figures is VN-Minimal's.
 
 Do not use this system for a white-label deliverable. Those carry no Vianova branding at all.
 
@@ -23,8 +37,8 @@ Four rules hold on every page:
 
 1. **Nothing within 14pt of an edge.** An office printer cannot print there. `safe-edge` answers to the printer, not to the design.
 2. **The bar is the only edge mark.** The 3pt gradient bar across the top is the one exception to rule 1. No left-edge spine, no gutter rule, no bar at the foot.
-3. **One measure per document.** VN-Minimal runs 487.276pt on the 54pt margin. `margin` (36pt) and `content-width` (513.276pt) belong to one-pagers and the Brandbook's own sheets. Never mix them in one document.
-4. **Running prose goes in two columns.** At body size the full measure runs to about 103 characters a line; a column runs to about 51. Section titles, tables, figures, callouts and cards take the full measure. Body text does not.
+3. **One measure per document.** VN-Minimal runs 487.276pt on the 54pt margin (`margin-doc`, `content-doc`). VN-Pager and VN-Premium run 513.276pt on the 36pt margin (`margin`, `content-width`), as do the Brandbook's own sheets. Never mix them in one document. In the kit the pager geometry is carried by `.vn-pager`, which a Pager or Premium page sets alongside `.vn-page`.
+4. **Running prose goes in two columns, in VN-Minimal.** At body size the full measure runs to about 103 characters a line; a column runs to about 51. Section titles, tables, figures, callouts and cards take the full measure. Body text does not. VN-Pager and VN-Premium are not prose documents: they set blocks on the 246.638pt column, usually two up, and a Premium study block is one column wide by design.
 
 ## Colour
 
@@ -49,7 +63,7 @@ Neutrals: `text-heading` and `text-body` (ink `#111827`, shared), `text-secondar
 
 ## Type
 
-Poppins, three weights, fifteen styles. Regular for body, captions and table cells. SemiBold for headings, labels and emphasis. Bold for the cover title and nothing else. Light is declared and never used.
+Poppins, four weights and one italic, fifteen styles. Regular for body, captions and table cells. SemiBold for headings, labels and emphasis. Bold for the cover title and the Premium stat value. Medium italic for a quotation, and nothing else. Light is declared and never used.
 
 | Style | Size / leading | Tracking | Weight | For |
 |---|---|---|---|---|
@@ -76,7 +90,7 @@ Poppins, three weights, fifteen styles. Regular for body, captions and table cel
 
 ## Components
 
-Fourteen components are in the Figma master. Each has a card here with markup and rules.
+Each has a card here with markup and rules. The first six groups are VN-Minimal's.
 
 | Group | Components |
 |---|---|
@@ -86,8 +100,16 @@ Fourteen components are in the Figma master. Each has a card here with markup an
 | Content | Callout, Info card, Feature card |
 | Data | Table cell, Status pill |
 | Figures | Figure block |
+| **Pager** | Section header, Pull quote, Sources, CTA next page, CTA button, CTA block, Q&A item, Feature card, Comparison row, Spec row, Stat tile |
+| **Premium** | Photo hero, Page header, Display heading, Lede, Folio, Stat card, Evidence row, Study block, Figure, Ruled list, Quote band, Browser frame, Screen caption, Step card, Footer |
 
-Cover page and Content page show how they compose on a sheet.
+Cover page and Content page show how VN-Minimal composes on a sheet.
+
+Three rules hold across the Pager and Premium sets:
+
+- **A number carries its source.** Stat tiles, evidence rows and study blocks all have a place for one. A figure with no source does not go on the page.
+- **The evidence graphics are literal.** Dots are counted, bars are proportions. A dot row whose count does not match its stated value is worse than no graphic at all.
+- **One action per document.** The CTA button is a single pill on a single page. A second action is a sentence.
 
 All cards and callouts share one surface: `surface-raised`, a 0.75pt `border-default` stroke, radius 4pt (3pt on figures and pills). No shadows, no left accent rule, no icons in headings. Colour enters through type, badges, dots and pills, never through a card's fill.
 
@@ -127,18 +149,24 @@ Use the files in the Logos group as images. The full lockup goes on the cover at
 
 ## Building a document
 
-The working kit lives beside this system's source, in `kit/vn-minimal/` of the same repository:
+The working kits live beside this system's source, in `kit/` of the same repository. `components/bundle.css` here is all three, with the VN-Minimal variables bound to these tokens.
 
-- `vn-minimal.css` holds every class used in the component cards. `components/bundle.css` here is that file with its variables bound to these tokens.
-- `paginate.js` lays one `content.html` out on A4 pages by measuring the real text in Chrome. It builds the contents page from the headings, fills crumbs and folios, and reports overflow. Do not place text on pages by hand or estimate what fits.
+- `kit/vn-minimal/vn-minimal.css` — the long-document classes, prefix `.vn-`.
+- `kit/vn-pager/vn-pager.css` — the pager classes, prefix `.vnp-`, plus the `.vn-pager` geometry.
+- `kit/vn-premium/vn-premium.css` — the premium classes, prefix `.vnpx-`. It builds on the pager: load that one first, since the type helpers are shared and not repeated.
+- `kit/vn-minimal/paginate.js` lays one `content.html` out on A4 pages by measuring the real text in Chrome. It builds the contents page from the headings, fills crumbs and folios, and reports overflow. Do not place text on pages by hand or estimate what fits. It is VN-Minimal's; a pager is short enough to lay out directly.
 
-Wrap each sheet in `.vn-page`. Blocks marked `span` take the full measure and everything else flows in two columns. Load Poppins in 400, 600 and 700.
+Wrap each sheet in `.vn-page`, and add `.vn-pager` for a Pager or Premium sheet. In VN-Minimal, blocks marked `span` take the full measure and everything else flows in two columns.
+
+Load Poppins in 400, 600 and 700 — **and 500 italic if the document uses a quotation.** `Body / Quote` is Poppins Medium Italic 13/18, the only style in the system that needs either, and the Premium quote band is italic too. `fonts/` ships all six files: Light, Regular, Medium, MediumItalic, SemiBold, Bold. Take the italic from the file rather than letting the browser slant the roman — a synthesised oblique is not the master.
 
 ## Where this comes from
 
 Figma is where the Brandbook is designed (file `rBgYzyWoDFPc76K0mpuDaP`). The `Vianova Brandbook` repository holds the captured copy of its 84 variables, and the tokens here are generated from that capture, dated 2026-11-24. Token names are the Figma variable names with `/` written as `-`; status and gradient variables carry their collection as a prefix, and the eleven type sizes carry `size-`. Brand colours, paper hues and gradients follow the Vianova DS foundations page, which wins if the two disagree. Text styles and component values were read from the Figma file on 2026-11-10.
 
-**Out of step since 2026-11-10.** Figma has since gained four text styles (Body / Dense, Body / Dense strong, Table / Cell compact, Table / Cell compact strong), seven components and two variants. This copy has not been regenerated; where the two disagree, Figma is right.
+The Pager and Premium components were read from the Figma file on 2026-12-01, from the `VN-Pager / *` and `VN-Pager Premium / *` sections of the Components page, and each card names the node it came from.
+
+**Out of step since 2026-11-10, for VN-Minimal only.** Figma has since gained four text styles (Body / Dense, Body / Dense strong, Table / Cell compact, Table / Cell compact strong), seven components and two variants. That copy has not been regenerated; where the two disagree, Figma is right.
 
 Change the design in Figma, re-capture, regenerate. Do not edit values here by hand, and do not push a proposal to Figma before it has been reviewed.
 
