@@ -1,0 +1,63 @@
+# "Make a Vianova document" — the guide deck
+
+A 16-slide deck that walks a colleague from the Figma Brandbook to a finished
+document via a Claude design canvas. Built here, then uploaded to Google Drive,
+which converts it to Google Slides.
+
+- `guide.py` — the whole deck. Run it; it writes the `.pptx` beside itself.
+- `img/` — captures read from the Figma file on 2026-12-01 with the Figma MCP's
+  `get_screenshot`. Node ids are in the table below, so they can be refreshed.
+
+```bash
+python3 docs/how-to-deck/guide.py
+```
+
+## House rules this deck follows
+
+From `vianova-ds/references/house-decks.md`:
+
+- **Poppins SemiBold headlines, Inter for everything else.** Real SemiBold
+  survives a `.pptx` import — the Times-substitution trap applies to Apps Script
+  `setFontFamily`, not to this route. Set it as the named family `Poppins SemiBold`
+  with `bold=False`.
+- **Layout flows from measured title height**, never fixed y-offsets. `ds.py`
+  measures with the real TTFs through PIL. Poppins' line height is 1.40 em
+  against Inter's 1.2125, so `family=` travels with every measurement.
+- **No glyph outside the two fonts in a Poppins run.** Poppins has neither
+  U+2192 (arrow) nor U+2605 (★). Both appear here: arrows are drawn as shapes,
+  and `stars()` splits each ★ into its own Inter run. An unsplit run falls back
+  to Linux Libertine and the whole label exports as a serif, silently.
+- Light "Pagers composition" tokens: page `#FFFFFF` on a `#F4F8FA` wash, ink
+  `#0F1A40`, accent `#0F766E`, tint `#F0FDFA`.
+
+`guide.py` imports `ds.py` from
+`~/Developer/AI Repositories/Random/slide-visuals/slides-ds` rather than copying it.
+
+## Verifying a rebuild
+
+LibreOffice headless on macOS cannot see system fonts and silently falls back to
+a serif, so copy Poppins and Inter into
+`/Applications/LibreOffice.app/Contents/Resources/fonts/truetype/` first, then:
+
+```bash
+/Applications/LibreOffice.app/Contents/MacOS/soffice --headless --convert-to pdf --outdir . guide.pptx
+```
+
+Check the PDF's font list holds only `Poppins-Regular`, `Poppins-SemiBold`,
+`Inter-Regular`, `Inter-Bold` and `Inter-Italic`. Anything else — `LinuxLibertineG`
+above all — means a glyph fell outside the fonts.
+
+## The captures
+
+| File | Figma node | What it is |
+|---|---|---|
+| `brandbook-cover.png` | `129:141` | The Brandbook cover and its six-page contents |
+| `master-minimal.png` | `231:212` | ★ Doc-Minimal, all eight pages |
+| `master-pager.png` | `218:462` | ★ Doc-Pager, three pages |
+| `master-premium.png` | `535:1374` | ★ Doc-Premium, three pages |
+| `page-minimal.png` | `231:213` | Doc-Minimal cover, one page |
+| `page-pager.png` | `218:463` | Doc-Pager page 1 |
+| `page-premium.png` | `535:1375` | Doc-Premium page 1, the photo hero |
+
+File key `rBgYzyWoDFPc76K0mpuDaP`. `get_screenshot` never upscales past a node's
+natural size, so `maxDimension` above it does nothing.
