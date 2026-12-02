@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Abmelden — Vianova</title>
+<!-- Preview only. The service serves Inter from its own origin. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Unsubscribe pages — the four states behind the e-mail's link.
+   A real web page, not an e-mail, so this is ordinary CSS: custom properties,
+   one stylesheet, no inlining, no tables.
+
+   Same roles as alert-email.css. The first build of these pages shared nothing
+   with it — Arial, #DA2777, the gray ramp instead of zinc — which is how a
+   marketing pink ended up as the primary action on a product surface. */
+:root {
+  --accent: #0f766e;
+  --accent-ink: #ffffff;
+  --ink: #09090b;
+  --ink-2: #18181b;
+  --muted: #52525b;
+  --line: #e4e4e7;
+  --stage: #f4f4f5;
+  --surface: #ffffff;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--stage);
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.topbar {
+  height: 4px;
+  background: linear-gradient(90deg, #fc0061 0%, #ba00c7 24%, #6000f3 48%, #004bd9 72%, #00dc96 100%);
+}
+main {
+  max-width: 480px;
+  margin: 48px auto;
+  padding: 32px 24px;
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+}
+.logo { width: 122px; height: 32px; display: block; margin-bottom: 24px; }
+h1 { font-size: 20px; font-weight: 600; line-height: 28px; color: var(--ink-2); margin: 0 0 8px; }
+p { color: var(--muted); margin: 0 0 16px; font-size: 14px; line-height: 20px; }
+ul { margin: 0 0 24px; padding-left: 20px; color: var(--ink-2); font-size: 14px; line-height: 20px; }
+li + li { margin-top: 4px; }
+/* 44px, not 37px. These pages are opened from a phone, from an e-mail, almost
+   without exception. */
+button, .btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: var(--radius);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  cursor: pointer;
+  text-decoration: none;
+}
+button:hover, .btn:hover { background: #115e59; }
+button:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn--quiet { background: transparent; color: var(--accent); padding: 0; text-decoration: underline; }
+.btn--quiet:hover { background: transparent; color: #115e59; }
+.legal { max-width: 480px; margin: 0 auto 48px; padding: 0 24px; font-size: 12px; line-height: 18px; color: var(--muted); }
+
+/* The specimen frame. Not part of a served page — it is here so all four
+   states can be read at once. The service renders one <main> per request. */
+.specimen { max-width: 480px; margin: 0 auto; padding: 24px 24px 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+@media (prefers-color-scheme: dark) {
+  :root { --ink-2: #fafafa; --muted: #a1a1aa; --line: #ffffff1a; --stage: #09090b; --surface: #18181b; --accent: #2dd4bf; --accent-ink: #09090b; }
+  button:hover, .btn:hover { background: #5eead4; }
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"></div>
+
+<!-- 1 / 4 — opening the link -->
+<p class="specimen">1 · Bestätigen</p>
+<main>
+  <img class="logo" src="https://vianova-io.github.io/vianova-ds/brand/vianova-logo@2x.png" width="122" height="32" alt="Vianova">
+  <h1>Von diesen E-Mails abmelden?</h1>
+  <p>recipient@example.org erhält E-Mails zu:</p>
+  <ul><li>Nürnberg: Dott Verstöße länger als 24 Stunden</li></ul>
+  <form method="post" action="./"><button type="submit">Abmelden</button></form>
+</main>
+
+<!-- 2 / 4 — unsubscribed, with Undo -->
+<p class="specimen">2 · Abgemeldet</p>
+<main>
+  <img class="logo" src="https://vianova-io.github.io/vianova-ds/brand/vianova-logo@2x.png" width="122" height="32" alt="Vianova">
+  <h1>Sie haben sich abgemeldet</h1>
+  <p>recipient@example.org erhält keine E-Mails mehr zu:</p>
+  <ul><li>Nürnberg: Dott Verstöße länger als 24 Stunden</li></ul>
+  <form method="post" action="undo/"><button type="submit" class="btn--quiet">Rückgängig machen</button></form>
+</main>
+
+<!-- 3 / 4 — after Undo -->
+<p class="specimen">3 · Wieder angemeldet</p>
+<main>
+  <img class="logo" src="https://vianova-io.github.io/vianova-ds/brand/vianova-logo@2x.png" width="122" height="32" alt="Vianova">
+  <h1>Sie sind wieder angemeldet</h1>
+  <p>recipient@example.org erhält wieder E-Mails zu diesen Warnungen:</p>
+  <ul><li>Nürnberg: Dott Verstöße länger als 24 Stunden</li></ul>
+</main>
+
+<!-- 4 / 4 — expired or revoked token. The only state with no action, so it is
+     the only one that has to say where to go instead. -->
+<p class="specimen">4 · Link ungültig</p>
+<main>
+  <img class="logo" src="https://vianova-io.github.io/vianova-ds/brand/vianova-logo@2x.png" width="122" height="32" alt="Vianova">
+  <h1>Dieser Link funktioniert nicht mehr</h1>
+  <p>Die Adresse wurde möglicherweise aus der Warnung entfernt. Wenden Sie sich an die Person, die den Alarm verwaltet, oder schreiben Sie uns.</p>
+  <a class="btn" href="mailto:support@vianova.io">Support kontaktieren</a>
+</main>
+
+<p class="legal">© 2026 Vianova SAS · RCS Mâcon 831679733 · 37 Avenue Trudaine, 75009 Paris, France</p>
+
+</body>
+</html>
