@@ -60,7 +60,33 @@ ground to carry them.
 |---|---|---|
 | `--accent` | Eyebrow, links, totals label | 4.5:1 on white **and** on `--accent-soft`; the app darkens a light logo colour until it passes, as it does for the report |
 | `--accent-soft` | Totals box ground | Always carries accent type |
-| `--accent-ink` | Type on an accent fill (the unsubscribe button) | White unless the accent is light |
+| `--accent-ink` | Type on an accent fill (Undo, Support) | White unless the accent is light |
+
+**The unsubscribe button is not themed, and it does not change between schemes.**
+It carries the DS destructive role, fixed for every org, because it marks one
+specific action rather than the org's identity — and it is the only role in the kit
+with no dark variant:
+
+| Role | Both schemes | Source |
+|---|---|---|
+| `--danger` | `#e7000b` | DS `feedback/destructive`, light half |
+| `--danger-ink` | `#ffffff` | **Local.** The DS ships `#fafafa`; the kit already uses `#ffffff` for ink on a fill, and it measures 4.77:1 against 4.57:1 |
+| `--danger-hover` | `#c10007` | **Derived.** No red ramp in the digest, so there is no `destructive-hover` to take |
+
+**Why there is no dark red.** The DS flips destructive to `#ff6467` with near-black
+`#09090b` ink. White type cannot sit on that: `#ffffff` on `#ff6467` is 2.89:1, and
+no red light enough to read as bright red on a dark card will carry white — AA needs
+the fill at `#e7000b` or darker. Taking the light fill into dark mode costs
+separation from the card, 3.71:1 where `#ff6467` gave 6.13:1, which still clears the
+3:1 minimum for a control boundary. What it buys is a warning colour that means the
+same thing in both schemes. Both numbers are pinned.
+
+`#ffffff` on `#e7000b` is 4.77:1. That is the thinnest text margin in the kit — the
+accent button is 5.47:1 — and it is the same contrast neighbourhood as the `#da2777`
+the first build used and this kit rejects (4.63:1). The pink was wrong for being
+marketing colour in a product surface, not for its ratio, but the red has no
+headroom either: if the destructive fill ever gets a tint behind it, re-check it
+against the tint rather than against white.
 
 **Do not fall back to `#da2777`.** The report export does, and it is wrong there for the
 same two reasons it would be wrong here: it fails AA on its own tint, and it puts
@@ -144,6 +170,25 @@ are plain table rows.
 
 ### Unsubscribe, three variants
 
+The **button on the page is destructive red**; the **link in the e-mail footer stays
+the accent**. Deliberate, and the split is the point: the footer link is navigation
+among other links, and a red one there reads as a broken state sitting next to the
+support link. The button is the moment the action happens.
+
+The case against red, recorded because it is a real one and the decision may get
+revisited: unsubscribing is reversible here — the kit ships an Undo state and a
+re-subscribed state — so destructive colour promises an irreversibility that does
+not exist; it is the page's only action and the recipient already asked for it by
+clicking through; and making unsubscribe look dangerous is a recognised dark
+pattern, which matters more than usual for a compliance product under CAN-SPAM and
+GDPR/ePrivacy.
+
+To revert: drop `class="btn--danger"` from state 1's button. The variant and the
+three `--danger` properties can stay — nothing else uses them.
+
+Every other action on these pages keeps the accent. Undo is `.btn--quiet` and
+Support is a solid `.btn`, so the red marks one action and not "a button".
+
 | Recipient | Footer row |
 |---|---|
 | Manages their own subscription | "…nicht mehr erhalten? **Abmelden**" → the token URL |
@@ -183,7 +228,10 @@ fix here changes their reference files too. Check before editing.
 7. **44px rows** on the two footer links and on the unsubscribe button.
 8. **Rebuild the unsubscribe pages** from `unsubscribe.html`. The first build shared
    nothing with the e-mail: Arial, `#DA2777`, the gray ramp. Add the support link to the
-   expired-token state, which currently ends with nowhere to go.
+   expired-token state, which currently ends with nowhere to go. The unsubscribe button
+   takes `--danger`, **not** the org accent and not `--accent-ink`, and keeps the same
+   red in dark mode rather than the DS's `#ff6467`. The dark-mode hover still has to be
+   restated after the generic one or the button turns teal on hover.
 
 ## Checking a change
 
@@ -198,6 +246,11 @@ works but the remote logos may not — serve it.
 - No sideways scroll on the page itself at 375px, only inside `.scroll`.
 - In dark mode: the white lockup, a `#18181b` card, and the eyebrow at `#2dd4bf`.
 - Tap the two footer links on a phone — 44px, not 18px.
+- On the unsubscribe pages: state 1's button red with white type **in both schemes**,
+  states 2 and 4 still accent. Hover each one in both schemes — the dark-mode danger
+  hover is the rule most likely to be lost in a refactor.
+- On the dark card, check the red button still reads as a button. It is the one place
+  the kit trades shape contrast for type contrast, and 3.71:1 is not generous.
 
 **Check the contrast** of any new accent against both white and `--accent-soft`, and of
 any new neutral against **the stage**, not white. On white nearly everything passes; the
