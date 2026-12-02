@@ -5,8 +5,8 @@
 
 .vn-page {
   /* Artefact / Colour */
-  --navy: #112e57;        /* accent/default */
-  --navy-tint: #eef7ff;   /* accent/tint */
+  --navy: #112e57;        /* primary/default */
+  --navy-tint: #eef7ff;   /* primary/tint */
   --teal: #1b787a;        /* secondary/default */
   --teal-tint: #e7fafa;   /* secondary/tint */
   --amber: #b45309;       /* caveat/default */
@@ -17,6 +17,13 @@
   --line: #e5e7eb;        /* border/default */
   --wash: #f9fafb;        /* surface/raised */
   --paper: #ffffff;       /* surface/page */
+  /* Brand colours: Vianova DS --brand-*, canonical on the DS foundations page. Gradients only, never flat. */
+  --brand-red-pink: #fc0061;  /* brand/red-pink */
+  --brand-magenta: #ba00c7;   /* brand/magenta */
+  --brand-violet: #6000f3;    /* brand/violet */
+  --brand-blue: #004bd9;      /* brand/blue */
+  --brand-teal: #00dc96;      /* brand/teal */
+  --gradient-hot-end: #1804e4; /* gradient-hot/end */
   /* Artefact / Geometry */
   --margin: 54pt;         /* margin-doc */
   --measure: 487.276pt;   /* content-doc */
@@ -56,8 +63,13 @@
 /* ---------- Page chrome ---------- */
 .vn-bar {            /* Brand bar 54:3 */
   position: absolute; left: 0; top: 0; width: 100%; height: 3pt;
-  background: linear-gradient(90deg, #fc0061 0%, #ba00c7 25%, #6000f3 50%, #004bd9 75%, #00dc96 100%);
+  background: linear-gradient(90deg, var(--brand-red-pink) 0%, var(--brand-magenta) 25%, var(--brand-violet) 50%, var(--brand-blue) 75%, var(--brand-teal) 100%);
 }
+/* gradient/cool and gradient/hot, as the Vianova DS draws them. Each is used whole; VN-Minimal itself uses neither.
+   cool: a band, a divider, a chart fill. hot: a cover field or section opener, once per document. */
+.vn-gradient-brand { background: linear-gradient(90deg, var(--brand-red-pink), var(--brand-magenta), var(--brand-violet), var(--brand-blue), var(--brand-teal)); }
+.vn-gradient-cool { background: linear-gradient(90deg, var(--brand-blue), var(--brand-teal)); }
+.vn-gradient-hot { background: linear-gradient(90deg, var(--brand-red-pink), var(--gradient-hot-end)); }
 .vn-header {         /* VN-Minimal / Page header 54:29 */
   position: absolute; left: var(--margin); top: 30pt; width: var(--measure); height: 20pt;
   display: flex; align-items: center; justify-content: space-between;

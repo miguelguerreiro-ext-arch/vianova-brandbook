@@ -21,7 +21,7 @@ The previous record contradicted itself. These are now single answers.
 |---|---|
 | Gradient on the page | **Yes — but vertical, on the outer edge, not a horizontal top-bar.** A top-bar competes with the headline; a spine does not, and it survives at A4 |
 | Which gradient | **The real 5-stop brand gradient.** `#FC0061 → #BA00C7 → #6000F3 → #004BD9 → #00DC96`, verbatim from `primitive/brand.tokens.json`. The previously recorded `#8b3dff → #ff3aa4 → teal` was an approximation of this and is retired |
-| Magenta in the body | **Absent.** Magenta exists only as a stop inside the spine gradient. It is never page chrome, never an accent, never a data colour. The `#fc0061` pager accent is retired, not grandfathered |
+| Magenta in the body | **Superseded 2026-11-24:** `#fc0061` is now the tertiary (Red-pink), display only, as on the Vianova DS foundations page. Original ruling: **Absent.** Magenta exists only as a stop inside the spine gradient. It is never page chrome, never an accent, never a data colour. The `#fc0061` pager accent is retired, not grandfathered |
 | `#14b7a5`, `#4a2fa8`, `#ff3aa4` | **All out.** `#14b7a5` is retired company-wide; the other two were flagged approximations and no approximation becomes a variable |
 
 ## 2. Palette
@@ -58,7 +58,9 @@ These are the drift guard. A teal change in the DS propagates automatically.
 
 ### Brand gradient stops — spine only
 
-`#FC0061` · `#BA00C7` · `#6000F3` · `#004BD9` · `#00DC96`, at 0 / 24 / 48 / 72 / 100 %.
+`#FC0061` · `#BA00C7` · `#6000F3` · `#004BD9` · `#00DC96`, at 0 / 25 / 50 / 75 / 100 %.
+
+> **Superseded 2026-11-24.** Stops are evenly spaced, as the Vianova DS draws them (this brief said 24 / 48 / 72). The DS also defines `gradient/cool` and `gradient/hot`; the Brandbook now carries all three in `Artefact / Gradient`, and the DS foundations page is canonical for them.
 
 ### Contrast, measured
 

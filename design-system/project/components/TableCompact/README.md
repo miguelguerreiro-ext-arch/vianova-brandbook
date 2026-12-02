@@ -13,4 +13,4 @@ The table at a tighter density, with an optional comparison head.
 
 Cell padding 5 / 8 / 5.5pt on 7.5/11.5, against the master's 8 / 10 / 9pt on 7.5/12. A one-line row drops from 29pt to about 22pt. In the kit this is what `.vn-table` gives by default; add `.vn-regular` for the master density. That default is the wrong way round and should flip if the proposal is accepted.
 
-**Comparison head** (`.vn-plus`): one column head on `accent-tint` with `accent-default` type marks the "what we add" column in a required-versus-offered table without a new colour.
+**Comparison head** (`.vn-plus`): one column head on `primary-tint` with `primary-default` type marks the "what we add" column in a required-versus-offered table without a new colour.

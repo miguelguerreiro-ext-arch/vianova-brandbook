@@ -4,11 +4,11 @@
   "fileName": "UNVERIFIED",
   "version": "UNVERIFIED",
   "lastModified": "UNVERIFIED",
-  "capturedAt": "2026-10-13",
-  "captureSha256": "e0d2df1e24afa3dcac5ac6c36247bcdc47afefad3186c86d6c33f217bc7a055a",
+  "capturedAt": "2026-11-24",
+  "captureSha256": "976f212a370f6a9261070b0691233c72540590015cae97476c157df660ae4662",
   "counts": {
     "collections": 7,
-    "variables": 78
+    "variables": 84
   },
   "$versionNote": "The Figma Plugin API exposes neither file version nor file name; capture:check reads version from the REST API, which needs FIGMA_TOKEN. Set that secret and run `pnpm capture:check` once to populate version/lastModified."
 }

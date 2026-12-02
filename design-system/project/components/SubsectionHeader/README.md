@@ -1,6 +1,6 @@
 # Subsection header
 
-Number in `accent-default`, title in `text-heading`, both `heading-subsection`. Figma: `VN-Minimal / Subsection header` 54:46.
+Number in `primary-default`, title in `text-heading`, both `heading-subsection`. Figma: `VN-Minimal / Subsection header` 54:46.
 
 ```html
 <h2 class="vn-sub"><span class="vn-no">1.1</span>Subsection title</h2>

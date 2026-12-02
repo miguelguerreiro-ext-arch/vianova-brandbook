@@ -26,7 +26,7 @@ const css = [
   ":root {",
   ...Object.entries(flat)
     .filter(([, t]) => t.group !== "font")
-    .map(([k, t]) => `  --${k.replace(".", "-")}: ${t.value};`),
+    .map(([k, t]) => `  --${k.replace(/[./]/g, "-")}: ${t.value};`),
   "}",
   "",
   "@page {",
@@ -45,8 +45,8 @@ const css = [
   `  left: ${geo("spine-inset")};`,
   `  width: ${geo("spine-width")};`,
   "  background: linear-gradient(to bottom,",
-  "    var(--gradient-stop-1) 0%, var(--gradient-stop-2) 24%, var(--gradient-stop-3) 48%,",
-  "    var(--gradient-stop-4) 72%, var(--gradient-stop-5) 100%);",
+  "    var(--gradient-brand-1) 0%, var(--gradient-brand-2) 25%, var(--gradient-brand-3) 50%,",
+  "    var(--gradient-brand-4) 75%, var(--gradient-brand-5) 100%);",
   "}",
   "",
 ].join("\n");

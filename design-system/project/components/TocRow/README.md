@@ -9,4 +9,4 @@ Contents line: number, title, folio. Sub-rows indent and drop to body weight. Fi
 </div>
 ```
 
-Main rows are `heading-card-title`: number in `accent-default` in a 24pt column, folio right-aligned in a 22pt column. Sub-rows are `body-default` in `text-secondary`, indented 34pt. No dot leaders and no rules between rows. The contents page is titled in `display-section-title` without a badge. `paginate.js` builds the rows from the headings and their real page numbers.
+Main rows are `heading-card-title`: number in `primary-default` in a 24pt column, folio right-aligned in a 22pt column. Sub-rows are `body-default` in `text-secondary`, indented 34pt. No dot leaders and no rules between rows. The contents page is titled in `display-section-title` without a badge. `paginate.js` builds the rows from the headings and their real page numbers.

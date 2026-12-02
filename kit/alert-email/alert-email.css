@@ -1,0 +1,228 @@
+/* Alert-Email — transactional
+   The stream-alert e-mail the Vianova app sends when an alert fires, and the
+   unsubscribe pages behind its link. The app's outbound notification surface,
+   sibling to VIP-HTML-Report:
+
+   - the gradient bar, then a white card on the stage ground;
+   - the org's accent on the eyebrow, links and the totals box;
+   - Inter throughout, no Poppins: this is read in five seconds on a phone, not
+     presented. Numerals in mono with tabular figures;
+   - at most 10 rows and 6 columns, then a line naming what the CSV holds;
+   - one unsubscribe block, in three variants by recipient.
+
+   Product underneath, not Evidence: the e-mail recedes so the table can speak.
+   Nothing here earns attention — the subject line already did that.
+
+   Source: the VIA-1924 renders (2 Dec 2026), eight real production alerts.
+   Values from Vianova DS (digest of 2026-09-29). px.
+
+   ---------------------------------------------------------------- INLINING ---
+   E-mail clients drop custom properties, so this file is the authored source,
+   not what ships. The service inlines every declaration below onto its element
+   and substitutes the theme hexes literally. Only three things stay in <style>
+   in the head, because they cannot be inlined at all:
+
+     - the @media width query
+     - the @media (prefers-color-scheme: dark) block
+     - :hover, if ever added
+
+   Keep this file and the rendered template in step. The template is the proof. */
+
+/* ---------------------------------------------------------------- theme ---
+   The service substitutes these per org, from the same values VIP-HTML-Report
+   takes on <body>. There is no --band, no --deep-start and no --deep-end: this
+   surface has no deep ground to carry them.
+
+     --accent       the eyebrow, links, the totals box's label and figure
+                    (4.5:1 on white and on --accent-soft)
+     --accent-soft  the totals box ground, always carrying accent type
+     --accent-ink   type on an accent fill
+
+   An org with no colour, or one that fails 4.5:1 on white, gets the Vianova
+   default. The app darkens a light logo colour until it passes, exactly as it
+   does for the report.
+
+   Do NOT fall back to #da2777. The report export does, and it is wrong there
+   for the same two reasons it would be wrong here: it fails AA on its own tint,
+   and it puts marketing colour in a product surface. */
+:root {
+  --accent: #0f766e;
+  --accent-soft: #f0fdfa;
+  --accent-ink: #ffffff;
+
+  /* Vianova DS neutrals (light). Fixed for every org. */
+  --ink: #09090b;
+  --ink-2: #18181b;
+  --muted: #52525b;
+  --caption: #71717a;
+  --line: #e4e4e7;
+  --stage: #f4f4f5;
+  --page: #fafafa;
+  --surface: #ffffff;
+
+  --radius: 10px;
+  --radius-lg: 14px;
+  --max: 640px;
+
+  --font-body: Inter, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  /* Geist Mono is the DS mono, but no e-mail client will load a webfont for
+     table cells. The stack below is what actually renders; the DS face is named
+     first so the intent survives a copy-paste into a browser. */
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+/* ----------------------------------------------------------------- base ---
+   Clients reflow anything they do not recognise, so every box is a table and
+   every width is explicit. No flex, no grid, no position. */
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--stage);
+  color: var(--ink-2);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 20px;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+}
+table { border-collapse: collapse; mso-table-lspace: 0; mso-table-rspace: 0; }
+img { border: 0; outline: none; text-decoration: none; display: block; height: auto; -ms-interpolation-mode: bicubic; }
+a { color: var(--accent); text-decoration: underline; }
+
+.shell { width: 100%; background: var(--stage); }
+.card { width: var(--max); max-width: var(--max); margin: 0 auto; background: var(--surface); border-radius: var(--radius-lg); }
+
+/* ---------------------------------------------------------- gradient bar ---
+   4px, the house signature, first thing in the card. Outlook's Word engine
+   renders no gradient: the conditional in the template swaps it for a solid
+   --accent bar rather than leaving a white gap where the brand should be. */
+.topbar {
+  height: 4px;
+  line-height: 4px;
+  font-size: 0;
+  background: linear-gradient(90deg, #fc0061 0%, #ba00c7 24%, #6000f3 48%, #004bd9 72%, #00dc96 100%);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+/* --------------------------------------------------------------- header ---
+   The lockup only, left, on the page ground. No org logo and no co-branding:
+   an alert is Vianova's own machine speaking, not a document prepared for
+   anyone. 32px tall clears the 24px lockup minimum; 122px is the canonical
+   1602x420 lockup at that height, not a PNG resized by eye. */
+.header { padding: 20px 24px; background: var(--page); border-bottom: 1px solid var(--line); }
+.header__logo { width: 122px; height: 32px; }
+.logo--dark { display: none; }
+
+/* ------------------------------------------------------------- masthead --- */
+.body { padding: 24px; }
+.eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.title { font-size: 20px; font-weight: 600; line-height: 28px; color: var(--ink-2); padding-top: 4px; }
+.scope { font-size: 14px; line-height: 20px; color: var(--muted); padding-top: 4px; }
+.count { font-size: 14px; font-weight: 600; line-height: 20px; color: var(--ink-2); padding-top: 16px; }
+
+/* ------------------------------------------------------------------ table ---
+   Six columns will not fit 640px, let alone 375px. overflow-x carries it in
+   iOS Mail and the Gmail app; Outlook ignores it and clips.
+
+   There is no gradient fade over the cut edge. An overlay inside a scrolling
+   box needs position:absolute, which no client honours, so the fade would land
+   as a grey rectangle in the middle of the table in exactly the clients that
+   need the hint most. Words instead: a phone-only line saying the table swipes,
+   and the column count under it for everyone. Both are plain table rows.
+
+   Numerals are mono with tabular figures and right-aligned so the decimal
+   points stack. Text columns stay left. Geometry never appears here: it goes
+   to the CSV, where it is useful. */
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.grid { width: 100%; font-size: 12px; line-height: 18px; }
+.grid th {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+}
+.grid td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--stage);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.grid tr:last-child td { border-bottom: none; }
+.grid .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; text-align: right; }
+/* Hidden on desktop, where six columns mostly fit. Shown under 480px, where
+   they never do. */
+.scroll__hint { display: none; font-size: 12px; line-height: 18px; color: var(--caption); padding-top: 8px; }
+
+.note { font-size: 12px; line-height: 18px; color: var(--caption); padding-top: 8px; }
+.note + .note { padding-top: 4px; }
+
+/* ------------------------------------------------------------- totals box ---
+   Only on alerts whose query returns a total. The label is the accent at 12px
+   uppercase; the figure is 20px mono so it lines up with the column it sums. */
+.totals { background: var(--accent-soft); border-radius: var(--radius); padding: 12px 16px; }
+.totals__label { font-size: 12px; font-weight: 600; line-height: 20px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--accent); }
+.totals__value { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 600; line-height: 28px; color: var(--ink-2); padding-top: 4px; }
+.totals__meta { font-size: 12px; line-height: 18px; color: var(--muted); padding-top: 4px; }
+
+/* ----------------------------------------------------------------- prose --- */
+.message { font-size: 14px; line-height: 20px; color: var(--ink-2); padding-top: 20px; }
+.attachment { font-size: 14px; line-height: 20px; color: var(--muted); padding-top: 20px; }
+.signoff { font-size: 14px; line-height: 20px; color: var(--ink-2); padding-top: 20px; }
+.signoff strong { font-weight: 600; }
+
+/* ---------------------------------------------------------------- footer ---
+   Outside the card, on the stage. That is what broke it: #71717a is 4.83:1 on
+   white but 4.40:1 on #f4f4f5, and #a1a1aa is 2.33:1 there. Both are --muted
+   now, 6.52:1 on the stage. Nothing in the footer is --caption, ever: the
+   caption role is for type on white.
+
+   The unsubscribe row is 44px tall. These links are tapped on phones, and a
+   12px inline link is not a target. */
+.footer { width: var(--max); max-width: var(--max); margin: 0 auto; padding: 16px 24px 32px; }
+.footer__row { font-size: 12px; line-height: 18px; color: var(--muted); }
+.footer__row a { color: var(--accent); text-decoration: underline; }
+.footer__tap { display: inline-block; min-height: 44px; line-height: 44px; }
+.footer__legal { font-size: 12px; line-height: 18px; color: var(--muted); padding-top: 8px; }
+
+/* ------------------------------------------------------------ dark mode ---
+   Apple Mail and Outlook invert an un-declared light e-mail themselves, which
+   is how the logo became a white block: the PNG carried a baked light ground.
+   Declaring the scheme stops the automatic inversion; the block below then does
+   it deliberately. The logo swap is in the template, not here — it is a second
+   <img>, because clients that honour neither get the colour lockup. */
+@media (prefers-color-scheme: dark) {
+  .shell, .footer { background: #09090b !important; }
+  .card { background: #18181b !important; }
+  .header { background: #09090b !important; border-bottom-color: #ffffff1a !important; }
+  .title, .count, .grid td, .message, .signoff, .totals__value { color: #fafafa !important; }
+  .scope, .footer__row, .footer__legal, .attachment, .grid th { color: #a1a1aa !important; }
+  .note { color: #9f9fa9 !important; }
+  .eyebrow, .totals__label, a, .footer__row a { color: #2dd4bf !important; }
+  .totals { background: #134e4a !important; }
+  .grid th { border-bottom-color: #ffffff1a !important; }
+  .grid td { border-bottom-color: #27272a !important; }
+  .logo--light { display: none !important; }
+  .logo--dark { display: block !important; }
+}
+
+/* ----------------------------------------------------------------- phone ---
+   One breakpoint. The card loses its radius and goes edge to edge, because a
+   14px corner on a 375px screen is just a sliver of grey. */
+@media only screen and (max-width: 479px) {
+  .card { width: 100% !important; border-radius: 0 !important; }
+  .topbar { border-radius: 0 !important; }
+  .header { padding: 16px !important; }
+  .body { padding: 16px !important; }
+  .footer { padding: 16px 16px 24px !important; }
+  .title { font-size: 18px !important; line-height: 26px !important; }
+  .scroll__hint { display: block !important; }
+}

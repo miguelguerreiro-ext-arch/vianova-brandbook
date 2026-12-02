@@ -15,7 +15,8 @@ const FILE_FOR: Record<string, string> = {
   // status-pill roles were split out into their own collection.
   "Artefact / Colour": "colour",
   "Artefact / Status": "status",
-  "Artefact / Brand gradient": "gradient",
+  // 2026-11-24: "Brand gradient" became "Gradient" when cool and hot were added beside brand.
+  "Artefact / Gradient": "gradient",
   "Artefact / Geometry": "geometry",
   "Artefact / Type": "type",
   "Artefact / Font": "font",

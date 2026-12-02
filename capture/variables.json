@@ -5,13 +5,17 @@
     "fileKey": "rBgYzyWoDFPc76K0mpuDaP",
     "fileName": "UNVERIFIED",
     "$fileNameNote": "The Figma Plugin API reports every file as \"Document\", so the name cannot be captured. The previous capture recorded \"Vianova DS — Artefacts\"; the file is being renamed to \"Vianova Brandbook\". fileKey is the identity that matters and is verified.",
-    "capturedAt": "2026-10-13",
+    "capturedAt": "2026-11-24",
     "pages": [
       "Brandbook",
       "Components",
-      "-------- ↓ TEMPLATES BELOW ↓ --------",
-      "★ VN-Minimal",
-      "★ VN-Pager",
+      "   ",
+      "★ Doc-Minimal",
+      "★ Doc-Pager",
+      "★ Doc-Premium",
+      "   ",
+      "HTML-Report",
+      "   ",
       "Archive"
     ]
   },
@@ -32,35 +36,35 @@
           "value": "#b45309",
           "description": "Exact value #b45309. Tailwind primitive, verbatim from the Vianova DS ground truth."
         },
-        "brand-gradient/1": {
+        "brand/red-pink": {
           "type": "COLOR",
           "scopes": [],
           "value": "#fc0061",
-          "description": "Exact value #FC0061. Tailwind primitive, verbatim from the Vianova DS ground truth."
+          "description": "Exact value #FC0061. Vianova DS --brand-red-pink. Brand gradient start; also the tertiary. Canonical in Vianova DS (Foundations › Brand colours); restated here because cross-file aliasing needs an Organization plan."
         },
-        "brand-gradient/2": {
+        "brand/magenta": {
           "type": "COLOR",
           "scopes": [],
           "value": "#ba00c7",
-          "description": "Exact value #BA00C7. Tailwind primitive, verbatim from the Vianova DS ground truth."
+          "description": "Exact value #BA00C7. Vianova DS --brand-magenta. Canonical in Vianova DS (Foundations › Brand colours); restated here because cross-file aliasing needs an Organization plan."
         },
-        "brand-gradient/3": {
+        "brand/violet": {
           "type": "COLOR",
           "scopes": [],
           "value": "#6000f3",
-          "description": "Exact value #6000F3. Tailwind primitive, verbatim from the Vianova DS ground truth."
+          "description": "Exact value #6000F3. Vianova DS --brand-violet. Canonical in Vianova DS (Foundations › Brand colours); restated here because cross-file aliasing needs an Organization plan."
         },
-        "brand-gradient/4": {
+        "brand/blue": {
           "type": "COLOR",
           "scopes": [],
           "value": "#004bd9",
-          "description": "Exact value #004BD9. Tailwind primitive, verbatim from the Vianova DS ground truth."
+          "description": "Exact value #004BD9. Vianova DS --brand-blue. Also the start of gradient/cool. Canonical in Vianova DS (Foundations › Brand colours); restated here because cross-file aliasing needs an Organization plan."
         },
-        "brand-gradient/5": {
+        "brand/teal": {
           "type": "COLOR",
           "scopes": [],
           "value": "#00dc96",
-          "description": "Exact value #00DC96. Tailwind primitive, verbatim from the Vianova DS ground truth."
+          "description": "Exact value #00DC96. Vianova DS --brand-teal. Brand gradient end. Canonical in Vianova DS (Foundations › Brand colours); restated here because cross-file aliasing needs an Organization plan."
         },
         "teal-artefact/700": {
           "type": "COLOR",
@@ -122,17 +126,17 @@
           "value": "#fff2ea",
           "description": "#fff2ea · Ground for amber type. Derived at the amber hue (49.0) — the old #fffbeb was 46 degrees off, a yellow under an orange. One tint per hue — there is no ramp, so the step is named, not numbered."
         },
-        "magenta/tint": {
+        "red-pink/tint": {
           "type": "COLOR",
           "scopes": [],
           "value": "#fff1f2",
-          "description": "#fff1f2 · Ground for the tertiary hue. Derived at hue 11.6 and the shared tint lightness. Note the tertiary solid is NOT legible on it (3.6:1) — ink sits on this tint, not magenta."
+          "description": "#fff1f2 · Ground for the tertiary hue. Derived at hue 11.6 and the shared tint lightness. Note the tertiary solid is NOT legible on it (3.6:1) — ink sits on this tint, not red-pink."
         },
         "gradient-hot/end": {
           "type": "COLOR",
           "scopes": [],
           "value": "#1804e4",
-          "description": "#1804e4 · The second and only original stop of gradient/hot — the gradient starts on the tertiary #fc0061 (brand-gradient/1). Documentation only: never bound, never used as a flat colour."
+          "description": "#1804e4 · The second and only original stop of gradient/hot — the gradient starts on the tertiary #fc0061 (brand/red-pink). Documentation only: never bound, never used as a flat colour."
         }
       }
     },
@@ -140,7 +144,7 @@
       "mode": "Print",
       "hidden": false,
       "entries": {
-        "accent/default": {
+        "primary/default": {
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
@@ -230,7 +234,7 @@
           "value": "#ffffff",
           "description": "The page itself. Brandbook: paper — the only pure white in the system."
         },
-        "accent/tint": {
+        "primary/tint": {
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
@@ -258,7 +262,7 @@
           "value": "#f9fafb",
           "description": "Cards, table headers, callouts. Brandbook: wash."
         },
-        "text/on-accent": {
+        "text/on-primary": {
           "type": "COLOR",
           "scopes": [
             "TEXT_FILL"
@@ -268,7 +272,7 @@
             "name": "neutral/white"
           },
           "value": "#ffffff",
-          "description": "Type on an accent ground. Brandbook: paper. 13.5:1 on the navy primary."
+          "description": "Type on a primary ground. Brandbook: paper. 13.5:1 on the navy primary."
         },
         "secondary/default": {
           "type": "COLOR",
@@ -308,10 +312,10 @@
           "use": "display",
           "aliasOf": {
             "collection": "Artefact / Primitive",
-            "name": "brand-gradient/1"
+            "name": "brand/red-pink"
           },
           "value": "#fc0061",
-          "description": "TERTIARY. Display only — 3.9:1 on paper. Never body, caption or pill. Shares the brand gradient’s first stop."
+          "description": "TERTIARY. Display only — 3.9:1 on paper. Never body, caption or pill. Same colour as brand/red-pink (--brand-red-pink), the brand gradient’s first stop."
         },
         "tertiary/tint": {
           "type": "COLOR",
@@ -322,10 +326,10 @@
           "use": "surface",
           "aliasOf": {
             "collection": "Artefact / Primitive",
-            "name": "magenta/tint"
+            "name": "red-pink/tint"
           },
           "value": "#fff1f2",
-          "description": "TERTIARY tint. Ink sits on this, not magenta."
+          "description": "TERTIARY tint. Ink sits on this, not red-pink."
         },
         "caveat/default": {
           "type": "COLOR",
@@ -358,69 +362,117 @@
         }
       }
     },
-    "Artefact / Brand gradient": {
+    "Artefact / Gradient": {
       "mode": "Print",
       "hidden": false,
       "entries": {
-        "1": {
+        "brand/1": {
           "type": "COLOR",
           "scopes": [],
           "stop": 0,
           "use": "surface",
           "aliasOf": {
             "collection": "Artefact / Primitive",
-            "name": "brand-gradient/1"
+            "name": "brand/red-pink"
           },
           "value": "#fc0061",
-          "description": "Spine only, 0%. Figma cannot bind gradient stops to variables — these document the exact values."
+          "description": "gradient/brand, 0%. Top bar, spine and cover — the only gradient that may appear on every page. Figma cannot bind gradient stops to variables — these document the exact values. Used whole: no stop is ever a flat colour."
         },
-        "2": {
+        "brand/2": {
           "type": "COLOR",
           "scopes": [],
-          "stop": 24,
+          "stop": 25,
           "use": "surface",
           "aliasOf": {
             "collection": "Artefact / Primitive",
-            "name": "brand-gradient/2"
+            "name": "brand/magenta"
           },
           "value": "#ba00c7",
-          "description": "Spine only, 24%."
+          "description": "gradient/brand, 25%."
         },
-        "3": {
+        "brand/3": {
           "type": "COLOR",
           "scopes": [],
-          "stop": 48,
+          "stop": 50,
           "use": "surface",
           "aliasOf": {
             "collection": "Artefact / Primitive",
-            "name": "brand-gradient/3"
+            "name": "brand/violet"
           },
           "value": "#6000f3",
-          "description": "Spine only, 48%."
+          "description": "gradient/brand, 50%."
         },
-        "4": {
+        "brand/4": {
           "type": "COLOR",
           "scopes": [],
-          "stop": 72,
+          "stop": 75,
           "use": "surface",
           "aliasOf": {
             "collection": "Artefact / Primitive",
-            "name": "brand-gradient/4"
+            "name": "brand/blue"
           },
           "value": "#004bd9",
-          "description": "Spine only, 72%."
+          "description": "gradient/brand, 75%."
         },
-        "5": {
+        "brand/5": {
           "type": "COLOR",
           "scopes": [],
           "stop": 100,
           "use": "surface",
           "aliasOf": {
             "collection": "Artefact / Primitive",
-            "name": "brand-gradient/5"
+            "name": "brand/teal"
           },
           "value": "#00dc96",
-          "description": "Spine only, 100%. Never page chrome, never a data colour."
+          "description": "gradient/brand, 100%. Never page chrome on its own, never a data colour."
+        },
+        "cool/1": {
+          "type": "COLOR",
+          "scopes": [],
+          "stop": 0,
+          "use": "surface",
+          "aliasOf": {
+            "collection": "Artefact / Primitive",
+            "name": "brand/blue"
+          },
+          "value": "#004bd9",
+          "description": "gradient/cool, 0%. The brand gradient’s last two values. A band, a divider, a chart fill. Figma cannot bind gradient stops to variables — these document the exact values. Used whole: no stop is ever a flat colour."
+        },
+        "cool/2": {
+          "type": "COLOR",
+          "scopes": [],
+          "stop": 100,
+          "use": "surface",
+          "aliasOf": {
+            "collection": "Artefact / Primitive",
+            "name": "brand/teal"
+          },
+          "value": "#00dc96",
+          "description": "gradient/cool, 100%."
+        },
+        "hot/1": {
+          "type": "COLOR",
+          "scopes": [],
+          "stop": 0,
+          "use": "surface",
+          "aliasOf": {
+            "collection": "Artefact / Primitive",
+            "name": "brand/red-pink"
+          },
+          "value": "#fc0061",
+          "description": "gradient/hot, 0%. Starts on the tertiary. A cover field or section opener, once per document. Figma cannot bind gradient stops to variables — these document the exact values. Used whole: no stop is ever a flat colour."
+        },
+        "hot/2": {
+          "type": "COLOR",
+          "scopes": [],
+          "stop": 100,
+          "use": "surface",
+          "aliasOf": {
+            "collection": "Artefact / Primitive",
+            "name": "gradient-hot/end"
+          },
+          "value": "#1804e4",
+          "description": "gradient/hot, 100%."
         }
       }
     },
@@ -667,6 +719,26 @@
           "ladder": "display",
           "value": 72,
           "description": "Display ladder. Hero numeral — one per page at most."
+        },
+        "text-body-dense": {
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "unit": "pt",
+          "ladder": "text",
+          "value": 8.5,
+          "description": "Running body in a dense document. Use only where a page limit rules out text-body."
+        },
+        "text-table": {
+          "type": "FLOAT",
+          "scopes": [
+            "FONT_SIZE"
+          ],
+          "unit": "pt",
+          "ladder": "text",
+          "value": 8,
+          "description": "Compact table cell. Between text-caption and text-body-dense."
         }
       }
     },
@@ -826,5 +898,6 @@
         }
       }
     }
-  }
+  },
+  "$floatNote": "FLOAT values are rounded to 3 decimals: Figma stores them as float32 (595.276 reads back as 595.2760009765625)."
 }

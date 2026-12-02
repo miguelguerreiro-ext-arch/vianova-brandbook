@@ -11,4 +11,4 @@ A method in one line: 16pt numbered badges on a hairline, a label beneath each.
 </div>
 ```
 
-Badges in `accent-default`, radius 3pt; `.vn-caveat` turns one `caveat-default` for a step that carries a qualification. Labels are 7.5/10.5 SemiBold, two lines at most. The grid is fixed at seven columns; change `grid-template-columns` for another count. About 45pt tall, full measure only.
+Badges in `primary-default`, radius 3pt; `.vn-caveat` turns one `caveat-default` for a step that carries a qualification. Labels are 7.5/10.5 SemiBold, two lines at most. The grid is fixed at seven columns; change `grid-template-columns` for another count. About 45pt tall, full measure only.

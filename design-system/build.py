@@ -4,14 +4,16 @@
     python3 build.py
 
 Reads (never writes):
-  ../capture/variables.json                           the 78 captured Figma variables
+  ../capture/variables.json                           the 84 captured Figma variables
   ../kit/vn-minimal/vn-minimal.css                    the working VN-Minimal kit
+  ../kit/vn-pager/vn-pager.css                        the VN-Pager kit, appended verbatim
+  ../kit/vn-premium/vn-premium.css                    the VN-Premium kit, appended verbatim
   ../../Vianova DS/apps/www/public/brand/*.svg        the logo files, from the vianova-ds checkout beside this one (skipped if absent)
-  ~/Library/Fonts/Poppins-{Light,Regular,SemiBold,Bold}.ttf
+  ~/Library/Fonts/Poppins-{Light,Regular,Medium,MediumItalic,SemiBold,Bold}.ttf
 
 Writes:
   project/tokens.json              design-system list shape, one theme ("print")
-  project/components/bundle.css    the kit, its variables bound to the tokens, plus two preview helpers
+  project/components/bundle.css    the three kits; VN-Minimal's variables bound to the tokens, plus two preview helpers
   project/assets/Logos/*.svg       artboard guide rect stripped
   project/fonts/Poppins-*.ttf      copied from the local font folder; not committed (SIL Open Font License)
 
@@ -31,6 +33,10 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parent
 CAPTURE = REPO / "capture" / "variables.json"
 KIT = REPO / "kit" / "vn-minimal" / "vn-minimal.css"
+# The other two templates. Each is appended to bundle.css verbatim: they hold component
+# rules only, no `.vn-page {}` block, so they need none of the token binding above.
+KITS_EXTRA = [REPO / "kit" / "vn-pager" / "vn-pager.css",
+              REPO / "kit" / "vn-premium" / "vn-premium.css"]
 LOGOS = REPO.parent / "Vianova DS" / "apps" / "www" / "public" / "brand"
 FONTS = Path.home() / "Library" / "Fonts"
 OUT = HERE / "project"
@@ -52,17 +58,17 @@ def on(fg, *grounds):
     return ", ".join(f"`{slug(g)}` {ratio(col[fg], col[g]):.1f}:1" for g in grounds)
 
 GROUNDS = {  # text role -> the grounds it is set on in VN-Minimal
-    "accent/default": ("surface/page", "surface/raised", "accent/tint"),
+    "primary/default": ("surface/page", "surface/raised", "primary/tint"),
     "secondary/default": ("surface/page", "secondary/tint"),
     "caveat/default": ("surface/page", "caveat/tint"),
     "text/heading": ("surface/page", "surface/raised"),
     "text/body": ("surface/page", "surface/raised"),
     "text/secondary": ("surface/page", "surface/raised"),
     "text/muted": ("surface/page", "surface/raised"),
-    "text/on-accent": ("accent/default",),
+    "text/on-primary": ("primary/default",),
 }
-ORDER = ["accent/default", "accent/tint", "secondary/default", "secondary/tint", "tertiary/default", "tertiary/tint",
-         "caveat/default", "caveat/tint", "text/heading", "text/body", "text/secondary", "text/muted", "text/on-accent",
+ORDER = ["primary/default", "primary/tint", "secondary/default", "secondary/tint", "tertiary/default", "tertiary/tint",
+         "caveat/default", "caveat/tint", "text/heading", "text/body", "text/secondary", "text/muted", "text/on-primary",
          "surface/page", "surface/raised", "border/default"]
 
 colors = []
@@ -86,11 +92,13 @@ for tone in ("existing", "included", "configured", "proposed"):
     colors.append({"name": f"status-{tone}-text", "value": "{" + slug(t["aliasOf"]["name"]) + "}",
                    "usage": f"{t['description'].split('.')[0]}. {t['value']}. On `status-{tone}-surface` {r:.1f}:1."})
 
-# Stops as drawn on the live Brand bar (54:3) on 2026-11-10. The capture annotates 0/24/48/72/100.
-LIVE_STOPS = [0, 25, 50, 75, 100]
-for i, (n, e) in enumerate(C["Artefact / Brand gradient"]["entries"].items()):
-    colors.append({"name": f"gradient-{n}", "value": "{" + slug(e["aliasOf"]["name"]) + "}",
-                   "usage": f"Brand gradient stop {n} of 5, at {LIVE_STOPS[i]}%. {e['value']}. Used whole, on the brand bar. Never sampled as a flat colour."})
+# gradient/brand, gradient/cool, gradient/hot, as on the Vianova DS foundations page. Stops evenly spaced.
+grad = C["Artefact / Gradient"]["entries"]
+for n, e in grad.items():
+    g, i = n.split("/")
+    count = sum(1 for k in grad if k.startswith(g + "/"))
+    colors.append({"name": f"gradient-{g}-{i}", "value": "{" + slug(e["aliasOf"]["name"]) + "}",
+                   "usage": f"gradient/{g}, stop {i} of {count}, at {e['stop']}%. {e['value']}. Used whole. Never sampled as a flat colour."})
 
 for n, e in C["Artefact / Primitive"]["entries"].items():
     colors.append({"name": slug(n), "value": e["value"], "usage": "Primitive, hidden in Figma. Bind a semantic role instead. " + e["description"]})
@@ -152,16 +160,17 @@ tokens = {
     "color": {"themes": [{"id": "print", "name": "Print"}], "tokens": colors},
     "type": {
         "fonts": [{"family": "Poppins", "file": f"fonts/Poppins-{s}.ttf", "weight": w}
-                  for s, w in (("Light", "300"), ("Regular", "400"), ("SemiBold", "600"), ("Bold", "700"))],
+                  for s, w in (("Light", "300"), ("Regular", "400"), ("Medium", "500"),
+                               ("SemiBold", "600"), ("Bold", "700"))],
         "families": {"print": "\"Poppins\", system-ui, sans-serif"},
         "groups": [{"name": g, "family": "print", "styles": s} for g, s in groups.items()],
     },
     "geometry": {"note": "Artefact / Geometry. Points on A4.", "tokens": geometry},
-    "typeSize": {"note": "Artefact / Type. The nine sizes every text style draws from, in points.", "tokens": sizes},
+    "typeSize": {"note": "Artefact / Type. The eleven sizes every text style draws from, in points.", "tokens": sizes},
     "font": {"note": "Artefact / Font. Figma style names, not CSS weights: Light 300, Regular 400, SemiBold 600, Bold 700.", "tokens": font},
 }
 names = [t["name"] for fam in ("color", "geometry", "typeSize", "font") for t in tokens[fam]["tokens"]]
-assert len(names) == len(set(names)) == 78, (len(names), len(set(names)))
+assert len(names) == len(set(names)) == 84, (len(names), len(set(names)))
 assert all(re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", n) for n in names)
 
 OUT.mkdir(exist_ok=True)
@@ -179,14 +188,17 @@ for line in block.split("\n"):
         name, value, figma = m.groups()
         token = BIND.get(name) or (slug(figma) if figma and re.fullmatch(r"[a-z-]+/[a-z-]+", figma) else None)
         assert token is None or token in names, token
-        var_lines.append(f"  --{name}: var(--{token}, {value});" if token else f"  --{name}: {value};")
+        # A kit variable named exactly like its token (the --brand-* colours) keeps its plain value:
+        # `--x: var(--x, v)` is a cycle, which CSS resolves to invalid rather than to the fallback.
+        var_lines.append(f"  --{name}: var(--{token}, {value});" if token and token != name else f"  --{name}: {value};")
     elif line.strip() and not line.strip().startswith("/*"):
         box_lines.append(line)
 TYPO = ("color:", "font-", "line-height:", "-webkit-font-smoothing", "hyphens", "-webkit-hyphens")
 typo = [l for l in box_lines if l.strip().startswith(TYPO)]
 box = [l for l in box_lines if l not in typo]
-bundle = f"""/* Vianova Brandbook — VN-Minimal components.
-   GENERATED by design-system/build.py from kit/vn-minimal/vn-minimal.css. Edit the kit, not this file.
+bundle = f"""/* Vianova Brandbook — VN-Minimal, VN-Pager and VN-Premium components.
+   GENERATED by design-system/build.py from kit/vn-minimal/vn-minimal.css, then
+   kit/vn-pager/vn-pager.css and kit/vn-premium/vn-premium.css appended. Edit a kit, not this file.
    The kit's variables are bound to this system's tokens, with the kit's own value as the fallback.
    .vn-scope and .vn-stage exist only here: they carry the kit's variables and type without the A4 page box. */
 
@@ -205,6 +217,9 @@ bundle = f"""/* Vianova Brandbook — VN-Minimal components.
 .vn-stage > :last-child {{ margin-bottom: 0; }}
 """
 bundle += tail.replace(head, "")
+for extra in KITS_EXTRA:
+    assert extra.exists(), extra
+    bundle += "\n\n" + extra.read_text()
 assert "</style" not in bundle.lower()
 (OUT / "components").mkdir(exist_ok=True)
 (OUT / "components" / "bundle.css").write_text(bundle)
@@ -219,7 +234,7 @@ for svg in sorted(LOGOS.glob("*.svg")):
     (logos / svg.name).write_text(text)
     print(f"logo {svg.name}: guide rects stripped {n}")
 (OUT / "fonts").mkdir(exist_ok=True)
-for s in ("Light", "Regular", "SemiBold", "Bold"):
+for s in ("Light", "Regular", "Medium", "MediumItalic", "SemiBold", "Bold"):
     if (FONTS / f"Poppins-{s}.ttf").exists():
         shutil.copyfile(FONTS / f"Poppins-{s}.ttf", OUT / "fonts" / f"Poppins-{s}.ttf")
     else:

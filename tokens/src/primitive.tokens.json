@@ -22,37 +22,7 @@
           }
         }
       },
-      "brand-gradient/1": {
-        "$value": "#fc0061",
-        "$type": "color",
-        "$extensions": {
-          "vianova": {
-            "figma": "Artefact / Primitive",
-            "scopes": []
-          }
-        }
-      },
-      "brand-gradient/2": {
-        "$value": "#ba00c7",
-        "$type": "color",
-        "$extensions": {
-          "vianova": {
-            "figma": "Artefact / Primitive",
-            "scopes": []
-          }
-        }
-      },
-      "brand-gradient/3": {
-        "$value": "#6000f3",
-        "$type": "color",
-        "$extensions": {
-          "vianova": {
-            "figma": "Artefact / Primitive",
-            "scopes": []
-          }
-        }
-      },
-      "brand-gradient/4": {
+      "brand/blue": {
         "$value": "#004bd9",
         "$type": "color",
         "$extensions": {
@@ -62,8 +32,38 @@
           }
         }
       },
-      "brand-gradient/5": {
+      "brand/magenta": {
+        "$value": "#ba00c7",
+        "$type": "color",
+        "$extensions": {
+          "vianova": {
+            "figma": "Artefact / Primitive",
+            "scopes": []
+          }
+        }
+      },
+      "brand/red-pink": {
+        "$value": "#fc0061",
+        "$type": "color",
+        "$extensions": {
+          "vianova": {
+            "figma": "Artefact / Primitive",
+            "scopes": []
+          }
+        }
+      },
+      "brand/teal": {
         "$value": "#00dc96",
+        "$type": "color",
+        "$extensions": {
+          "vianova": {
+            "figma": "Artefact / Primitive",
+            "scopes": []
+          }
+        }
+      },
+      "brand/violet": {
+        "$value": "#6000f3",
         "$type": "color",
         "$extensions": {
           "vianova": {
@@ -132,16 +132,6 @@
           }
         }
       },
-      "magenta/tint": {
-        "$value": "#fff1f2",
-        "$type": "color",
-        "$extensions": {
-          "vianova": {
-            "figma": "Artefact / Primitive",
-            "scopes": []
-          }
-        }
-      },
       "navy/900": {
         "$value": "#112e57",
         "$type": "color",
@@ -164,6 +154,16 @@
       },
       "neutral/white": {
         "$value": "#ffffff",
+        "$type": "color",
+        "$extensions": {
+          "vianova": {
+            "figma": "Artefact / Primitive",
+            "scopes": []
+          }
+        }
+      },
+      "red-pink/tint": {
+        "$value": "#fff1f2",
         "$type": "color",
         "$extensions": {
           "vianova": {

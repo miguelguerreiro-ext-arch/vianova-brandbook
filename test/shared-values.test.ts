@@ -45,10 +45,10 @@ test("the retired teal appears nowhere", () => {
 });
 
 test("no marketing purple or magenta leaks into a page-body role", () => {
-  // The brand gradient legitimately contains magenta; nothing else may.
+  // The gradients legitimately contain these; nothing else may.
   const banned = new Set(["#ba00c7", "#fc0061", "#6000f3"]);
   for (const [coll, name, e] of colorEntries(capture)) {
-    if (coll === "Artefact / Brand gradient" || coll === "Artefact / Primitive") continue;
+    if (coll === "Artefact / Gradient" || coll === "Artefact / Primitive") continue;
     // 2026-10-13: tertiary/default deliberately takes the gradient's first stop. It is
     // display-only at 3.95:1 and contrast.test.ts pins that marking, so the guard that
     // matters — no gradient colour as a *body* role — is still enforced, not waived.
@@ -57,5 +57,50 @@ test("no marketing purple or magenta leaks into a page-body role", () => {
       !banned.has(String(e.value).toLowerCase()),
       `${coll}|${name} uses ${e.value} — gradient-only colour used as a page or data role`,
     );
+  }
+});
+
+// ---- Brand colours, paper hues and gradients: Vianova DS foundations is canonical (ruled 2026-11-24).
+
+const gradients = Object.entries(ds.brand.gradients).filter(([k]) => !k.startsWith("$"));
+
+test("every DS brand colour is in the capture, under its DS name, at the DS value", () => {
+  for (const [name, c] of Object.entries(ds.brand.colours)) {
+    const e = lookup.get(c.capture);
+    assert.ok(e, `DS --brand-${name} has no capture entry at ${c.capture}`);
+    assert.ok(c.capture.endsWith(`/${name}`), `${c.capture} is not named after the DS colour "${name}"`);
+    assert.equal(String(e.value).toLowerCase(), c.value, `${c.capture} is ${e.value} but Vianova DS ${c.cssVar} is ${c.value}`);
+  }
+});
+
+test("every paper hue and its tint match the DS foundations page", () => {
+  for (const [role, h] of Object.entries(ds.brand.paperHues)) {
+    for (const [key, want] of [[h.capture, h.value], [h.tintCapture, h.tint]] as const) {
+      const e = lookup.get(key);
+      assert.ok(e, `DS paper hue ${h.name} (${role}) has no capture entry at ${key}`);
+      assert.equal(String(e.value).toLowerCase(), want, `${key} is ${e.value} but the DS page lists ${h.name} as ${want}`);
+    }
+  }
+});
+
+test("every DS gradient is in the capture, stop for stop, evenly spaced", () => {
+  for (const [name, g] of gradients) {
+    const [coll, prefix] = g.capturePrefix.split("|");
+    const stops = colorEntries(capture).filter(([c, n]) => c === coll && n.startsWith(prefix!));
+    assert.deepEqual(
+      stops.map(([, , e]) => String(e.value).toLowerCase()), g.stops,
+      `gradient/${name} in the capture does not match the DS stops ${g.stops.join(" → ")}`,
+    );
+    const step = 100 / (g.stops.length - 1);
+    stops.forEach(([, n, e], i) =>
+      assert.equal(e.stop, Math.round(i * step), `${coll}|${n} sits at ${e.stop}%, the DS draws it at ${Math.round(i * step)}%`));
+  }
+});
+
+test("every gradient stop aliases a DS brand colour or the documented hot end", () => {
+  const allowed = new Set([...Object.values(ds.brand.colours).map((c) => c.capture.split("|")[1]), "gradient-hot/end"]);
+  for (const [coll, n, e] of colorEntries(capture)) {
+    if (coll !== "Artefact / Gradient") continue;
+    assert.ok(e.aliasOf && allowed.has(e.aliasOf.name), `${coll}|${n} aliases ${e.aliasOf?.name ?? "nothing"}, not a brand colour`);
   }
 });
